@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astra Kick • Football arcade</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<h1><svg viewBox="0 0 52 42" aria-hidden="true"><path fill="#51f3bf" d="M0 39 29 3h10L11 39Zm17 0 20-25 3 10-5 6h7l3 9z"/><path fill="#fff" d="M6 17h9l-5 6H1zM13 8h9l-5 6H8z"/></svg>ASTRA<span>KICK</span></h1>
+<section class="score">
+<button id="home"></button><b id="goals">0 <i>–</i> 0</b><button id="away"></button>
+<time>00:00</time>
+</section>
+<nav><button id="view" title="Changer de vue (V)">↕ Verticale</button>
+<button id="options" title="Configurer le match" aria-label="Configurer le match"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+<button id="sound" title="Son (M)" aria-label="Son"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+<button id="full" title="Plein écran (F)" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button id="pause" title="Pause et réglages (Échap)" aria-label="Pause et réglages"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+</nav>
+</header>
+<div id="stadium">
+<canvas width="2400" height="1280" aria-label="Terrain de football"></canvas>
+<button id="start"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></svg>Coup d’envoi <kbd>Espace</kbd></button>
+</div>
+<footer>
+<aside id="player">
+<svg viewBox="0 0 56 52" id="jersey"><defs><linearGradient id="fabric"><stop stop-color="#000" stop-opacity=".4"/><stop offset=".37" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".24"/></linearGradient></defs>
+<path id="shirt" d="M19 3Q28 9 37 3L48 7 55 18 45 24 42 20V48Q28 51 14 48V20L11 24 1 18 8 7Z"/>
+<path id="seams" fill="none" stroke-width="3" d="M19 4Q28 16 37 4M3 16l9 5m41-5-9 5"/>
+<path fill="url(#fabric)" d="M19 3Q28 9 37 3L48 7 55 18 45 24 42 20V48Q28 51 14 48V20L11 24 1 18 8 7Z"/>
+<text id="number" x="28" y="37" font-size="21" font-family="Bahnschrift,Arial" font-weight="bold" text-anchor="middle"></text></svg>
+<div><span id="name"></span><div class="energy"><div></div></div></div>
+</aside>
+<section class="watch">IA contre IA · V pour changer de vue · Échap pour la pause</section>
+<section class="controls">
+<div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Déplacement</div>
+<div><kbd>S</kbd> Passe</div><div><kbd>E</kbd> Profondeur</div><div><kbd>D</kbd> Centre</div><div><kbd>ESPACE</kbd> Tir</div><div><kbd>A</kbd> Tacle</div><div><kbd>Q</kbd> Changer</div><div><kbd>MAJ</kbd> Sprint</div>
+</section>
+<button id="help"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M5 12h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2m3.3 0h.2M8 15h8"/></svg>Commandes</button>
+</footer>
+</main>
+<dialog><div class="eyebrow">ASTRA KICK &nbsp; / &nbsp; MATCH AMICAL</div><h2></h2><div id="body"></div><div id="actions"></div></dialog>
+<script src="teams.js"></script>
+<script src="game.js"></script>
+<script src="draw.js"></script>
+</html>
