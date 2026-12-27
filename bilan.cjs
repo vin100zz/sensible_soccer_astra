@@ -15,7 +15,7 @@ function count(rows,k){
 }
 assert.equal(new Set(games.map(g=>g.clubs.slice().sort((a,b)=>a-b).join('-'))).size,120);
 assert.equal(games.length,120);
-const baseline=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('reference-5aabeb6/saison.json.gz')));
+const baseline=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('reference-6996335/saison.json.gz')));
 assert.deepEqual(games.map(g=>[g.seed,...g.clubs]),baseline.map(g=>[g.seed,...g.clubs]));
 const effects={};
 for(const g of games){
@@ -35,11 +35,11 @@ for(const g of games){
   }
   if(e.action==='shot'){
    const next=events[i+1];
-   const impact=g.effects.find(f=>f.frame>=e.frame&&f.frame<=(next?.frame??Infinity)&&['POTEAU','BARRE','PARADE','DÉVIATION'].includes(f.type));
+   const impact=g.effects.find(f=>f.frame>=e.frame&&f.frame<=(next?.frame??Infinity)&&['POTEAU','BARRE','PARADE','DÉVIATION','SAUVETAGE'].includes(f.type));
    const out=next?.action==='take'&&events[i+2]?.frame===next.frame&&['CORNER','SIX MÈTRES','TOUCHE'].includes(events[i+2].action);
    const issue=impact?.type||(out?'Sortie directe':next?.action!=='take'?next?.action||'Fin du match':
     next.side===e.side?'Reprise':next.i?'Adversaire de champ':'Gardien adverse');
-   shots.push({poste:roles[e.i],zone:range(distance(e)),...point(e),goal:next?.action==='BUT !'&&next.side===e.side,issue});
+   shots.push({technique:e.technique||'',poste:roles[e.i],zone:range(distance(e)),...point(e),goal:next?.action==='BUT !'&&next.side===e.side,issue});
   }
   if(e.action!=='BUT !')continue;
   const now=e.score.split('-').map(Number),team=now[0]!==score[0]?0:1;
@@ -60,7 +60,7 @@ for(const g of games){
    source==='Récupération'&&delay<=5?'Récupération rapide':'Attaque placée';
   const delivery=assist?({cutback:'Retrait',cross:'Centre',through:'Profondeur',return:'Retour de une-deux',give:'Appui',overlap:'Dédoublement',pass:'Passe classique'})[assist.kind]:'Sans passe';
   goals.push({match:g.teams.join(' – '),seed:g.seed,frame:e.frame,minute:Math.ceil(e.time/2),score:e.score,club:g.teams[team],
-   tete:!!prev.header,reprise:!!prev.rebound,deflected,dribble,
+   technique:prev.technique||'',tete:!!prev.header,reprise:!!prev.rebound,deflected,dribble,
    buteur:e.name,poste:csc?'CSC':roles[e.i],distance:+d.toFixed(1),zone:range(d),...point(prev),
    passeur:csc||prev.rebound?'—':assist?.name||'—',derniere:csc?'CSC':prev.rebound?'Second ballon':delivery,phase,origine:source,secondes:+delay.toFixed(2),passes:passes.length,
    construction:passes.length>=2?'Collective':passes.length===1?'Duo':'Solo / récupération',
@@ -76,7 +76,7 @@ const totals={effects,headers:goals.filter(g=>g.tete).length,rebounds:goals.filt
 totals.issues=count(shots,'issue');
 for(const key of ['poste','zone','derniere','phase','origine','construction','echange','finition'])totals[key]=count(goals,key);
 console.log(totals);
-const {totals:previous,shots:oldShots}=JSON.parse(fs.readFileSync('reference-5aabeb6/buts.json'));
+const {totals:previous,shots:oldShots}=JSON.parse(fs.readFileSync('reference-6996335/buts.json'));
 for(const [stats,list] of [[previous,oldShots],[totals,shots]]){
  stats.converted=count(list.filter(s=>s.goal),'zone');
  stats.strikeRate=(100*list.filter(s=>s.goal).length/list.length).toFixed(1).replace('.',',')+' %';
@@ -86,9 +86,24 @@ function outcomes(fixtures){
  const inc=key=>metrics[key]=(metrics[key]||0)+1;
  for(const g of fixtures){
   const ev=g.events.filter(e=>e.action!=='tackle');
+  const total=g.score[0]+g.score[1];
+  if(!total)inc('nil');
+  if(total>=4)inc('festival');
+  if(Math.min(...g.score)>0)inc('both');
+  const times=[0,...ev.filter(e=>e.action==='shot').map(e=>e.time),180];
+  if(times.some((t,i)=>i&&t-times[i-1]>=60))inc('quiet');
+  const at75=ev.filter(e=>e.time<=150).at(-1).score.split('-').map(Number);
+  if(Math.abs(at75[0]-at75[1])===1){
+   inc('behind');
+   if(!ev.some(e=>e.time>150&&e.action==='shot'&&at75[e.side]<at75[1-e.side]))inc('silent');
+  }
   let first=null,origin='';
   for(let i=0;i<ev.length;i++){
    const e=ev[i],prev=ev[i-1];
+   if(prev?.kind==='pass'){
+    inc('simple');
+    if(e.action==='take'&&e.frame===prev.frame&&e.side!==prev.side)inc('instant');
+   }
    if(e.action==='take'&&(!prev||prev.side!==e.side||prev.action==='BUT !')){
     first=e;origin=!prev||prev.action==='BUT !'?'Engagement':'Récupération';
    }
@@ -114,4 +129,4 @@ const fields=Object.keys(goals[0]);
 const csv=[fields,...goals.map(g=>fields.map(k=>g[k]))].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
 fs.writeFileSync('Buteurs.csv','\uFEFF'+csv);
 const template=fs.readFileSync('rapport-modele.html','utf8');
-fs.writeFileSync('Sensible-Astra-Comparatif.html',template.replace('/*DATA*/null',()=>data.replaceAll('<','\\u003c')));
+fs.writeFileSync('Sensible-Astra-Spectacle.html',template.replace('/*DATA*/null',()=>data.replaceAll('<','\\u003c')));

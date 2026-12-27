@@ -178,6 +178,9 @@ for(const home of [4,6,0,2,13,11]){
   if(state==='play'&&owner)assert.equal(me,owner);
  }
  assert.equal(state,'end');
+ assert.equal(changes.join(','),'3,3');
+ assert.equal(players.filter(p=>p.replacement).length,6);
+ assert(players.every(p=>p.condition<1&&p.condition>=.35));
  assert(score.every((n,i)=>n<=shots[i]-before[i]));
  if(home!==4&&shots.every(n=>n>0)&&Object.values(moves).every(n=>n>0)&&defensiveTackles>0)break;
 }
@@ -223,6 +226,25 @@ for(const side of [0,1]){
  place(defender,mid,C);take(defender);
  assert(ball.breakUntil>elapsed);assert.equal(route,'depth');
  resetBall(mid,C);assert(!ball.breakUntil);
+ score[side]=0;score[1-side]=1;
+ elapsed=duration*.5;assert.equal(urgency(side),0);
+ elapsed=duration*.96;assert.equal(urgency(side),1);
+ setupCorner(side);assert(players[side*11].up);
+ kickoff(side);assert(!players[side*11].up);
+ place(striker,goal-dir*272,C);place(keeper,goal-dir*100,C);
+ take(striker);shoot(.7);assert.equal(ball.technique,'LOB');assert(ball.vz>300);
+ place(defender,goal-dir*8,C);
+ Object.assign(ball,{x:defender.x,y:C,z:4});
+ intercept(defender);assert(ball.loose);assert(ball.vx*dir<0);
+ place(keeper,goal-dir*11,C);place(striker,goal-dir*201,C+80);
+ striker.Technique=16;take(striker);shoot(.65);
+ assert.equal(ball.technique,'ENROULÉ');assert(ball.spin<0);
+ for(const bounced of [true,false]){
+  resetBall(mid,C);last=players[side*11+8];passKind='cross';
+  Object.assign(ball,{z:6,vz:-29,bounce:bounced?elapsed-.01:-Infinity});
+  take(striker);shoot(.6);
+  assert.equal(ball.technique,bounced?'DEMI-VOLÉE':'VOLÉE');
+ }
 }
 `,context);
 console.log('OK');

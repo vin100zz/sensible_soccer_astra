@@ -25,7 +25,14 @@ const teams = [
     "Finishing": 1,
     "Technique": 13,
     "Tackling": 3,
-    "Reflexes": 15
+    "Reflexes": 15,
+    "Stamina": 14,
+    "Dribbling": 1,
+    "Creativity": 15,
+    "OffTheBall": 11,
+    "Flair": 15,
+    "Heading": 3,
+    "LongShots": 1
    },
    {
     "name": "Mendes",
@@ -36,7 +43,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 14,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 9,
+    "LongShots": 10
    },
    {
     "name": "Marquinhos",
@@ -47,7 +61,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 13,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 16,
+    "Dribbling": 10,
+    "Creativity": 13,
+    "OffTheBall": 8,
+    "Flair": 10,
+    "Heading": 16,
+    "LongShots": 10
    },
    {
     "name": "Pacho",
@@ -58,7 +79,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 12,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 13,
+    "OffTheBall": 10,
+    "Flair": 11,
+    "Heading": 15,
+    "LongShots": 6
    },
    {
     "name": "Hakimi",
@@ -69,7 +97,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 13,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 18,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 17,
+    "Flair": 14,
+    "Heading": 11,
+    "LongShots": 13
    },
    {
     "name": "Neves",
@@ -80,7 +115,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 14,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 16,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 15,
+    "LongShots": 11
    },
    {
     "name": "Vitinha",
@@ -91,7 +133,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 16,
     "Tackling": 14,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 18,
+    "Dribbling": 17,
+    "Creativity": 17,
+    "OffTheBall": 15,
+    "Flair": 17,
+    "Heading": 7,
+    "LongShots": 14
    },
    {
     "name": "Fabián",
@@ -102,7 +151,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 16,
     "Tackling": 14,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 13,
+    "LongShots": 16
    },
    {
     "name": "Kvaratskhelia",
@@ -113,7 +169,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 18,
     "Tackling": 10,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 12,
+    "Dribbling": 18,
+    "Creativity": 15,
+    "OffTheBall": 17,
+    "Flair": 19,
+    "Heading": 11,
+    "LongShots": 14
    },
    {
     "name": "Doué",
@@ -124,7 +187,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 17,
     "Tackling": 10,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 15,
+    "OffTheBall": 12,
+    "Flair": 16,
+    "Heading": 9,
+    "LongShots": 13
    },
    {
     "name": "Dembélé",
@@ -135,7 +205,130 @@ const teams = [
     "Finishing": 16,
     "Technique": 18,
     "Tackling": 6,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 18,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 18,
+    "Heading": 7,
+    "LongShots": 13
+   }
+  ],
+  "bench": [
+   {
+    "name": "Zaïre-Emery",
+    "num": 33,
+    "role": "side",
+    "Pace": 13,
+    "Passing": 15,
+    "Crossing": 11,
+    "Finishing": 8,
+    "Technique": 14,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 13,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 13,
+    "Heading": 9,
+    "LongShots": 12
+   },
+   {
+    "name": "Hernández",
+    "num": 21,
+    "role": "back",
+    "Pace": 13,
+    "Passing": 14,
+    "Crossing": 13,
+    "Finishing": 6,
+    "Technique": 13,
+    "Tackling": 16,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 11,
+    "Heading": 14,
+    "LongShots": 7
+   },
+   {
+    "name": "Akliouche",
+    "num": 12,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 15,
+    "Crossing": 13,
+    "Finishing": 11,
+    "Technique": 16,
+    "Tackling": 7,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 7,
+    "LongShots": 10
+   },
+   {
+    "name": "Mayulu",
+    "num": 24,
+    "role": "mid",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 10,
+    "Finishing": 11,
+    "Technique": 13,
+    "Tackling": 11,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 13,
+    "Heading": 10,
+    "LongShots": 11
+   },
+   {
+    "name": "Torres",
+    "num": 13,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 13,
+    "Finishing": 13,
+    "Technique": 15,
+    "Tackling": 10,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 18,
+    "Flair": 14,
+    "Heading": 13,
+    "LongShots": 13
+   },
+   {
+    "name": "Ndjantou",
+    "num": 47,
+    "role": "nine",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 10,
+    "Finishing": 10,
+    "Technique": 13,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 10,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 10,
+    "Flair": 13,
+    "Heading": 11,
+    "LongShots": 10
    }
   ]
  },
@@ -165,7 +358,14 @@ const teams = [
     "Finishing": 1,
     "Technique": 10,
     "Tackling": 10,
-    "Reflexes": 13
+    "Reflexes": 13,
+    "Stamina": 13,
+    "Dribbling": 5,
+    "Creativity": 10,
+    "OffTheBall": 10,
+    "Flair": 10,
+    "Heading": 6,
+    "LongShots": 1
    },
    {
     "name": "Emerson",
@@ -176,7 +376,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 13,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 9,
+    "LongShots": 14
    },
    {
     "name": "Aguerd",
@@ -187,7 +394,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 13,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 10,
+    "Creativity": 13,
+    "OffTheBall": 10,
+    "Flair": 5,
+    "Heading": 15,
+    "LongShots": 7
    },
    {
     "name": "Kondogbia",
@@ -198,7 +412,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 14,
+    "LongShots": 13
    },
    {
     "name": "Weah",
@@ -209,7 +430,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 13,
     "Tackling": 12,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 13,
+    "Creativity": 11,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 12,
+    "LongShots": 13
    },
    {
     "name": "Gomes",
@@ -220,7 +448,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 10,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 6,
+    "LongShots": 13
    },
    {
     "name": "Højbjerg",
@@ -231,7 +466,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 15,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 11,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 11,
+    "Heading": 8,
+    "LongShots": 13
    },
    {
     "name": "Abdelli",
@@ -242,7 +484,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 14,
     "Tackling": 11,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 12,
+    "Flair": 15,
+    "Heading": 12,
+    "LongShots": 10
    },
    {
     "name": "Gouiri",
@@ -253,7 +502,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 15,
     "Tackling": 4,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 11,
+    "LongShots": 15
    },
    {
     "name": "Harit",
@@ -264,7 +520,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 14,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 17,
+    "Heading": 7,
+    "LongShots": 11
    },
    {
     "name": "Igor Paixão",
@@ -275,7 +538,130 @@ const teams = [
     "Finishing": 13,
     "Technique": 13,
     "Tackling": 6,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 9,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 8,
+    "LongShots": 15
+   }
+  ],
+  "bench": [
+   {
+    "name": "Egan-Riley",
+    "num": 4,
+    "role": "side",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 12,
+    "Finishing": 12,
+    "Technique": 10,
+    "Tackling": 13,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 9,
+    "Creativity": 10,
+    "OffTheBall": 12,
+    "Flair": 8,
+    "Heading": 14,
+    "LongShots": 8
+   },
+   {
+    "name": "Cornelius",
+    "num": 13,
+    "role": "back",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 11,
+    "Finishing": 8,
+    "Technique": 11,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 9,
+    "Creativity": 11,
+    "OffTheBall": 11,
+    "Flair": 11,
+    "Heading": 15,
+    "LongShots": 10
+   },
+   {
+    "name": "Meïté",
+    "num": 18,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 7,
+    "Finishing": 7,
+    "Technique": 10,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 8,
+    "Creativity": 12,
+    "OffTheBall": 10,
+    "Flair": 11,
+    "Heading": 14,
+    "LongShots": 10
+   },
+   {
+    "name": "Nnadi",
+    "num": 32,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 8,
+    "Finishing": 8,
+    "Technique": 11,
+    "Tackling": 14,
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 10,
+    "Creativity": 10,
+    "OffTheBall": 10,
+    "Flair": 10,
+    "Heading": 8,
+    "LongShots": 9
+   },
+   {
+    "name": "Sidi Ali",
+    "num": 36,
+    "role": "wing",
+    "Pace": 12,
+    "Passing": 10,
+    "Crossing": 10,
+    "Finishing": 10,
+    "Technique": 11,
+    "Tackling": 6,
+    "Reflexes": 2,
+    "Stamina": 10,
+    "Dribbling": 12,
+    "Creativity": 9,
+    "OffTheBall": 10,
+    "Flair": 10,
+    "Heading": 8,
+    "LongShots": 10
+   },
+   {
+    "name": "Maupay",
+    "num": 7,
+    "role": "nine",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 11,
+    "Finishing": 14,
+    "Technique": 13,
+    "Tackling": 9,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 13
    }
   ]
  },
@@ -305,7 +691,14 @@ const teams = [
     "Finishing": 2,
     "Technique": 10,
     "Tackling": 3,
-    "Reflexes": 16
+    "Reflexes": 16,
+    "Stamina": 11,
+    "Dribbling": 1,
+    "Creativity": 10,
+    "OffTheBall": 2,
+    "Flair": 1,
+    "Heading": 9,
+    "LongShots": 1
    },
    {
     "name": "Tagliafico",
@@ -316,7 +709,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 12,
     "Tackling": 16,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 15,
+    "LongShots": 9
    },
    {
     "name": "Niakhaté",
@@ -327,7 +727,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 10,
+    "Creativity": 12,
+    "OffTheBall": 10,
+    "Flair": 12,
+    "Heading": 15,
+    "LongShots": 6
    },
    {
     "name": "Kluivert",
@@ -338,7 +745,14 @@ const teams = [
     "Finishing": 5,
     "Technique": 11,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 9,
+    "Creativity": 9,
+    "OffTheBall": 8,
+    "Flair": 5,
+    "Heading": 15,
+    "LongShots": 6
    },
    {
     "name": "Clinton Mata",
@@ -349,7 +763,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 9,
+    "Creativity": 11,
+    "OffTheBall": 11,
+    "Flair": 14,
+    "Heading": 12,
+    "LongShots": 10
    },
    {
     "name": "Morton",
@@ -360,7 +781,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 15,
     "Tackling": 12,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 16,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 8,
+    "LongShots": 11
    },
    {
     "name": "Tolisso",
@@ -371,7 +799,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 14,
     "Tackling": 12,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 10,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 12,
+    "Heading": 15,
+    "LongShots": 14
    },
    {
     "name": "Tessmann",
@@ -382,7 +817,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 14,
     "Tackling": 13,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 13,
+    "OffTheBall": 10,
+    "Flair": 11,
+    "Heading": 11,
+    "LongShots": 14
    },
    {
     "name": "Šulc",
@@ -393,7 +835,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 13,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 11,
+    "Dribbling": 14,
+    "Creativity": 11,
+    "OffTheBall": 17,
+    "Flair": 14,
+    "Heading": 11,
+    "LongShots": 10
    },
    {
     "name": "Nakamura",
@@ -404,7 +853,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 11,
+    "Heading": 8,
+    "LongShots": 12
    },
    {
     "name": "Openda",
@@ -415,7 +871,130 @@ const teams = [
     "Finishing": 13,
     "Technique": 13,
     "Tackling": 6,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 11,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 13,
+    "LongShots": 12
+   }
+  ],
+  "bench": [
+   {
+    "name": "Abner Vinicius",
+    "num": 16,
+    "role": "side",
+    "Pace": 15,
+    "Passing": 12,
+    "Crossing": 11,
+    "Finishing": 9,
+    "Technique": 13,
+    "Tackling": 12,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 11,
+    "Heading": 9,
+    "LongShots": 10
+   },
+   {
+    "name": "Bacher",
+    "num": 12,
+    "role": "back",
+    "Pace": 12,
+    "Passing": 10,
+    "Crossing": 7,
+    "Finishing": 5,
+    "Technique": 9,
+    "Tackling": 13,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 8,
+    "Creativity": 7,
+    "OffTheBall": 4,
+    "Flair": 5,
+    "Heading": 14,
+    "LongShots": 9
+   },
+   {
+    "name": "Bidstrup",
+    "num": 13,
+    "role": "mid",
+    "Pace": 12,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 9,
+    "Technique": 13,
+    "Tackling": 12,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 12,
+    "Flair": 9,
+    "Heading": 10,
+    "LongShots": 11
+   },
+   {
+    "name": "Nartey",
+    "num": 99,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 14,
+    "Crossing": 7,
+    "Finishing": 10,
+    "Technique": 14,
+    "Tackling": 9,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 12,
+    "Flair": 11,
+    "Heading": 8,
+    "LongShots": 12
+   },
+   {
+    "name": "Nuamah",
+    "num": 37,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 13,
+    "Crossing": 13,
+    "Finishing": 12,
+    "Technique": 15,
+    "Tackling": 4,
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 16,
+    "Creativity": 11,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 9,
+    "LongShots": 11
+   },
+   {
+    "name": "Gomes Rodríguez",
+    "num": 32,
+    "role": "nine",
+    "Pace": 14,
+    "Passing": 11,
+    "Crossing": 10,
+    "Finishing": 13,
+    "Technique": 12,
+    "Tackling": 5,
+    "Reflexes": 3,
+    "Stamina": 9,
+    "Dribbling": 12,
+    "Creativity": 11,
+    "OffTheBall": 14,
+    "Flair": 13,
+    "Heading": 9,
+    "LongShots": 7
    }
   ]
  },
@@ -445,7 +1024,14 @@ const teams = [
     "Finishing": 3,
     "Technique": 8,
     "Tackling": 2,
-    "Reflexes": 16
+    "Reflexes": 16,
+    "Stamina": 10,
+    "Dribbling": 3,
+    "Creativity": 10,
+    "OffTheBall": 3,
+    "Flair": 6,
+    "Heading": 7,
+    "LongShots": 2
    },
    {
     "name": "Mawissa",
@@ -456,7 +1042,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 11,
     "Tackling": 14,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 12,
+    "Creativity": 10,
+    "OffTheBall": 11,
+    "Flair": 11,
+    "Heading": 14,
+    "LongShots": 10
    },
    {
     "name": "Dier",
@@ -467,7 +1060,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 13,
     "Tackling": 13,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 10,
+    "Creativity": 12,
+    "OffTheBall": 9,
+    "Flair": 7,
+    "Heading": 16,
+    "LongShots": 10
    },
    {
     "name": "Teze",
@@ -478,7 +1078,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 12,
     "Tackling": 13,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 11,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 12,
+    "LongShots": 7
    },
    {
     "name": "Vanderson",
@@ -489,7 +1096,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 12,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 13,
+    "Heading": 10,
+    "LongShots": 9
    },
    {
     "name": "Camara",
@@ -500,7 +1114,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 13,
     "Tackling": 13,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 9,
+    "LongShots": 13
    },
    {
     "name": "Zakaria",
@@ -511,7 +1132,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 16,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 12,
+    "LongShots": 11
    },
    {
     "name": "Golovin",
@@ -522,7 +1150,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 11,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 14,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 15,
+    "Heading": 7,
+    "LongShots": 15
    },
    {
     "name": "Minamino",
@@ -533,7 +1168,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 7,
+    "LongShots": 12
    },
    {
     "name": "Idumbo",
@@ -544,7 +1186,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 14,
     "Tackling": 5,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 4,
+    "LongShots": 10
    },
    {
     "name": "Balogun",
@@ -555,7 +1204,130 @@ const teams = [
     "Finishing": 15,
     "Technique": 13,
     "Tackling": 5,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 12,
+    "LongShots": 10
+   }
+  ],
+  "bench": [
+   {
+    "name": "Nazinho",
+    "num": 12,
+    "role": "side",
+    "Pace": 15,
+    "Passing": 10,
+    "Crossing": 12,
+    "Finishing": 7,
+    "Technique": 11,
+    "Tackling": 12,
+    "Reflexes": 2,
+    "Stamina": 11,
+    "Dribbling": 11,
+    "Creativity": 10,
+    "OffTheBall": 12,
+    "Flair": 13,
+    "Heading": 9,
+    "LongShots": 8
+   },
+   {
+    "name": "Salisu",
+    "num": 22,
+    "role": "back",
+    "Pace": 14,
+    "Passing": 10,
+    "Crossing": 9,
+    "Finishing": 6,
+    "Technique": 11,
+    "Tackling": 15,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 10,
+    "Creativity": 12,
+    "OffTheBall": 9,
+    "Flair": 9,
+    "Heading": 16,
+    "LongShots": 8
+   },
+   {
+    "name": "Coulibaly",
+    "num": 28,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 11,
+    "Finishing": 12,
+    "Technique": 12,
+    "Tackling": 12,
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 11,
+    "Flair": 9,
+    "Heading": 11,
+    "LongShots": 13
+   },
+   {
+    "name": "Fati",
+    "num": 14,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 14,
+    "Crossing": 13,
+    "Finishing": 14,
+    "Technique": 16,
+    "Tackling": 5,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 12,
+    "LongShots": 14
+   },
+   {
+    "name": "Abline",
+    "num": 16,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 13,
+    "Technique": 14,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 9,
+    "LongShots": 11
+   },
+   {
+    "name": "Biereth",
+    "num": 19,
+    "role": "nine",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 11,
+    "Finishing": 13,
+    "Technique": 12,
+    "Tackling": 7,
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 12,
+    "Heading": 13,
+    "LongShots": 11
    }
   ]
  },
@@ -585,7 +1357,14 @@ const teams = [
     "Finishing": 3,
     "Technique": 12,
     "Tackling": 2,
-    "Reflexes": 18
+    "Reflexes": 18,
+    "Stamina": 13,
+    "Dribbling": 1,
+    "Creativity": 9,
+    "OffTheBall": 9,
+    "Flair": 9,
+    "Heading": 9,
+    "LongShots": 2
    },
    {
     "name": "Balde",
@@ -596,7 +1375,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 11,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 13,
+    "Heading": 7,
+    "LongShots": 11
    },
    {
     "name": "Rodri",
@@ -607,7 +1393,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 17,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 17,
+    "Dribbling": 13,
+    "Creativity": 16,
+    "OffTheBall": 14,
+    "Flair": 9,
+    "Heading": 13,
+    "LongShots": 15
    },
    {
     "name": "Eric García",
@@ -618,7 +1411,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 14,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 14,
+    "OffTheBall": 11,
+    "Flair": 10,
+    "Heading": 14,
+    "LongShots": 10
    },
    {
     "name": "Koundé",
@@ -629,7 +1429,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 13,
+    "Heading": 13,
+    "LongShots": 13
    },
    {
     "name": "de Jong",
@@ -640,7 +1447,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 17,
     "Tackling": 12,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 17,
+    "Creativity": 18,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 9,
+    "LongShots": 10
    },
    {
     "name": "Pedri",
@@ -651,7 +1465,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 18,
     "Tackling": 11,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 18,
+    "Creativity": 18,
+    "OffTheBall": 14,
+    "Flair": 16,
+    "Heading": 6,
+    "LongShots": 12
    },
    {
     "name": "Fermín",
@@ -662,7 +1483,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 10,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 17
    },
    {
     "name": "Raphinha",
@@ -673,7 +1501,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 15,
     "Tackling": 11,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 19,
+    "Flair": 16,
+    "Heading": 10,
+    "LongShots": 14
    },
    {
     "name": "Lamine Yamal",
@@ -684,7 +1519,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 19,
     "Tackling": 6,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 13,
+    "Dribbling": 19,
+    "Creativity": 18,
+    "OffTheBall": 15,
+    "Flair": 19,
+    "Heading": 7,
+    "LongShots": 14
    },
    {
     "name": "Olmo",
@@ -695,7 +1537,130 @@ const teams = [
     "Finishing": 13,
     "Technique": 17,
     "Tackling": 10,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 17,
+    "Creativity": 17,
+    "OffTheBall": 14,
+    "Flair": 17,
+    "Heading": 9,
+    "LongShots": 13
+   }
+  ],
+  "bench": [
+   {
+    "name": "Cancelo",
+    "num": 12,
+    "role": "side",
+    "Pace": 14,
+    "Passing": 16,
+    "Crossing": 16,
+    "Finishing": 12,
+    "Technique": 17,
+    "Tackling": 13,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 16,
+    "Creativity": 16,
+    "OffTheBall": 14,
+    "Flair": 16,
+    "Heading": 10,
+    "LongShots": 13
+   },
+   {
+    "name": "Cubarsí",
+    "num": 5,
+    "role": "back",
+    "Pace": 14,
+    "Passing": 16,
+    "Crossing": 9,
+    "Finishing": 8,
+    "Technique": 15,
+    "Tackling": 14,
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 11,
+    "Creativity": 15,
+    "OffTheBall": 10,
+    "Flair": 12,
+    "Heading": 13,
+    "LongShots": 9
+   },
+   {
+    "name": "Gavi",
+    "num": 6,
+    "role": "mid",
+    "Pace": 12,
+    "Passing": 15,
+    "Crossing": 13,
+    "Finishing": 11,
+    "Technique": 15,
+    "Tackling": 14,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 15,
+    "OffTheBall": 16,
+    "Flair": 14,
+    "Heading": 6,
+    "LongShots": 11
+   },
+   {
+    "name": "Adeyemi",
+    "num": 14,
+    "role": "mid",
+    "Pace": 18,
+    "Passing": 10,
+    "Crossing": 9,
+    "Finishing": 12,
+    "Technique": 12,
+    "Tackling": 8,
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 13,
+    "Creativity": 10,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 10,
+    "LongShots": 13
+   },
+   {
+    "name": "Gordon",
+    "num": 15,
+    "role": "wing",
+    "Pace": 17,
+    "Passing": 13,
+    "Crossing": 14,
+    "Finishing": 13,
+    "Technique": 14,
+    "Tackling": 11,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 17,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 7,
+    "LongShots": 12
+   },
+   {
+    "name": "Gabriel Jesus",
+    "num": 17,
+    "role": "nine",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 13,
+    "Technique": 16,
+    "Tackling": 8,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 16,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 14,
+    "LongShots": 11
    }
   ]
  },
@@ -725,7 +1690,14 @@ const teams = [
     "Finishing": 2,
     "Technique": 12,
     "Tackling": 1,
-    "Reflexes": 19
+    "Reflexes": 19,
+    "Stamina": 8,
+    "Dribbling": 10,
+    "Creativity": 10,
+    "OffTheBall": 1,
+    "Flair": 14,
+    "Heading": 10,
+    "LongShots": 2
    },
    {
     "name": "Camavinga",
@@ -736,7 +1708,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 15,
     "Tackling": 16,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 17,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 13,
+    "LongShots": 12
    },
    {
     "name": "Tchouaméni",
@@ -747,7 +1726,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 14,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 12,
+    "Creativity": 14,
+    "OffTheBall": 12,
+    "Flair": 13,
+    "Heading": 13,
+    "LongShots": 13
    },
    {
     "name": "Éder Militão",
@@ -758,7 +1744,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 12,
     "Tackling": 16,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 10,
+    "Heading": 16,
+    "LongShots": 11
    },
    {
     "name": "Alexander-Arnold",
@@ -769,7 +1762,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 17,
     "Tackling": 12,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 11,
+    "Creativity": 17,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 11,
+    "LongShots": 12
    },
    {
     "name": "Díaz",
@@ -780,7 +1780,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 16,
     "Tackling": 8,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 12,
+    "Dribbling": 16,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 6,
+    "LongShots": 12
    },
    {
     "name": "Silva",
@@ -791,7 +1798,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 18,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 17,
+    "Creativity": 17,
+    "OffTheBall": 17,
+    "Flair": 17,
+    "Heading": 10,
+    "LongShots": 13
    },
    {
     "name": "Güler",
@@ -802,7 +1816,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 18,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 11,
+    "Dribbling": 14,
+    "Creativity": 17,
+    "OffTheBall": 12,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 16
    },
    {
     "name": "Bellingham",
@@ -813,7 +1834,14 @@ const teams = [
     "Finishing": 17,
     "Technique": 17,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 16,
+    "Dribbling": 17,
+    "Creativity": 15,
+    "OffTheBall": 17,
+    "Flair": 18,
+    "Heading": 14,
+    "LongShots": 14
    },
    {
     "name": "Valverde",
@@ -824,7 +1852,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 18,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 12,
+    "LongShots": 17
    },
    {
     "name": "Mbappé",
@@ -835,7 +1870,130 @@ const teams = [
     "Finishing": 18,
     "Technique": 17,
     "Tackling": 4,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 18,
+    "Creativity": 16,
+    "OffTheBall": 17,
+    "Flair": 18,
+    "Heading": 9,
+    "LongShots": 15
+   }
+  ],
+  "bench": [
+   {
+    "name": "Dumfries",
+    "num": 13,
+    "role": "side",
+    "Pace": 18,
+    "Passing": 12,
+    "Crossing": 13,
+    "Finishing": 14,
+    "Technique": 12,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 11,
+    "OffTheBall": 16,
+    "Flair": 11,
+    "Heading": 17,
+    "LongShots": 13
+   },
+   {
+    "name": "Konaté",
+    "num": 16,
+    "role": "back",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 5,
+    "Finishing": 5,
+    "Technique": 14,
+    "Tackling": 16,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 9,
+    "OffTheBall": 8,
+    "Flair": 8,
+    "Heading": 16,
+    "LongShots": 4
+   },
+   {
+    "name": "Vinícius Júnior",
+    "num": 17,
+    "role": "mid",
+    "Pace": 18,
+    "Passing": 15,
+    "Crossing": 13,
+    "Finishing": 16,
+    "Technique": 16,
+    "Tackling": 6,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 19,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 12,
+    "LongShots": 12
+   },
+   {
+    "name": "Fortuny",
+    "num": 20,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 12,
+    "Technique": 12,
+    "Tackling": 10,
+    "Reflexes": 3,
+    "Stamina": 9,
+    "Dribbling": 14,
+    "Creativity": 15,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 3,
+    "LongShots": 9
+   },
+   {
+    "name": "Rodrygo",
+    "num": 11,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 15,
+    "Crossing": 12,
+    "Finishing": 17,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 17,
+    "Creativity": 14,
+    "OffTheBall": 17,
+    "Flair": 15,
+    "Heading": 12,
+    "LongShots": 14
+   },
+   {
+    "name": "Endrick",
+    "num": 9,
+    "role": "nine",
+    "Pace": 15,
+    "Passing": 13,
+    "Crossing": 10,
+    "Finishing": 15,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 17,
+    "Heading": 11,
+    "LongShots": 13
    }
   ]
  },
@@ -865,7 +2023,14 @@ const teams = [
     "Finishing": 3,
     "Technique": 6,
     "Tackling": 7,
-    "Reflexes": 18
+    "Reflexes": 18,
+    "Stamina": 15,
+    "Dribbling": 6,
+    "Creativity": 8,
+    "OffTheBall": 2,
+    "Flair": 6,
+    "Heading": 7,
+    "LongShots": 1
    },
    {
     "name": "Gvardiol",
@@ -876,7 +2041,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 14,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 15,
+    "LongShots": 8
    },
    {
     "name": "Dias",
@@ -887,7 +2059,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 13,
     "Tackling": 17,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 18,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 8,
+    "Flair": 8,
+    "Heading": 15,
+    "LongShots": 4
    },
    {
     "name": "Guéhi",
@@ -898,7 +2077,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 15,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 10,
+    "Flair": 11,
+    "Heading": 14,
+    "LongShots": 8
    },
    {
     "name": "Matheus Nunes",
@@ -909,7 +2095,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 11,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 10,
+    "LongShots": 13
    },
    {
     "name": "Cherki",
@@ -920,7 +2113,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 17,
     "Tackling": 3,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 18,
+    "Creativity": 17,
+    "OffTheBall": 12,
+    "Flair": 18,
+    "Heading": 4,
+    "LongShots": 10
    },
    {
     "name": "Fernández",
@@ -931,7 +2131,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 16,
     "Tackling": 14,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 16,
+    "Dribbling": 13,
+    "Creativity": 18,
+    "OffTheBall": 17,
+    "Flair": 14,
+    "Heading": 13,
+    "LongShots": 16
    },
    {
     "name": "N'Diaye",
@@ -942,7 +2149,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 17,
     "Tackling": 10,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 19,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 17,
+    "Heading": 12,
+    "LongShots": 12
    },
    {
     "name": "Foden",
@@ -953,7 +2167,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 17,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 17,
+    "Creativity": 17,
+    "OffTheBall": 16,
+    "Flair": 16,
+    "Heading": 8,
+    "LongShots": 13
    },
    {
     "name": "Doku",
@@ -964,7 +2185,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 18,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 17,
+    "Heading": 5,
+    "LongShots": 9
    },
    {
     "name": "Haaland",
@@ -975,7 +2203,130 @@ const teams = [
     "Finishing": 18,
     "Technique": 14,
     "Tackling": 7,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 18,
+    "Flair": 16,
+    "Heading": 15,
+    "LongShots": 13
+   }
+  ],
+  "bench": [
+   {
+    "name": "Khusanov",
+    "num": 45,
+    "role": "side",
+    "Pace": 17,
+    "Passing": 13,
+    "Crossing": 7,
+    "Finishing": 7,
+    "Technique": 12,
+    "Tackling": 16,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 9,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 7,
+    "Heading": 13,
+    "LongShots": 8
+   },
+   {
+    "name": "Vitor Reis",
+    "num": 22,
+    "role": "back",
+    "Pace": 13,
+    "Passing": 11,
+    "Crossing": 9,
+    "Finishing": 7,
+    "Technique": 11,
+    "Tackling": 12,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 9,
+    "Creativity": 9,
+    "OffTheBall": 7,
+    "Flair": 7,
+    "Heading": 13,
+    "LongShots": 7
+   },
+   {
+    "name": "Kovačić",
+    "num": 12,
+    "role": "mid",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 10,
+    "Finishing": 8,
+    "Technique": 16,
+    "Tackling": 15,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 16,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 10,
+    "LongShots": 9
+   },
+   {
+    "name": "Anderson",
+    "num": 13,
+    "role": "mid",
+    "Pace": 12,
+    "Passing": 13,
+    "Crossing": 11,
+    "Finishing": 12,
+    "Technique": 14,
+    "Tackling": 13,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 9,
+    "LongShots": 12
+   },
+   {
+    "name": "Semenyo",
+    "num": 42,
+    "role": "wing",
+    "Pace": 15,
+    "Passing": 12,
+    "Crossing": 11,
+    "Finishing": 16,
+    "Technique": 15,
+    "Tackling": 7,
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 16,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 17,
+    "Heading": 10,
+    "LongShots": 13
+   },
+   {
+    "name": "O'Reilly",
+    "num": 33,
+    "role": "nine",
+    "Pace": 14,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 11,
+    "Technique": 15,
+    "Tackling": 12,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 10,
+    "LongShots": 8
    }
   ]
  },
@@ -1005,7 +2356,14 @@ const teams = [
     "Finishing": 2,
     "Technique": 13,
     "Tackling": 1,
-    "Reflexes": 17
+    "Reflexes": 17,
+    "Stamina": 10,
+    "Dribbling": 8,
+    "Creativity": 12,
+    "OffTheBall": 11,
+    "Flair": 13,
+    "Heading": 7,
+    "LongShots": 2
    },
    {
     "name": "Kerkez",
@@ -1016,7 +2374,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 16,
+    "Flair": 12,
+    "Heading": 8,
+    "LongShots": 10
    },
    {
     "name": "van Dijk",
@@ -1027,7 +2392,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 16,
     "Tackling": 17,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 9,
+    "Creativity": 15,
+    "OffTheBall": 10,
+    "Flair": 11,
+    "Heading": 18,
+    "LongShots": 5
    },
    {
     "name": "Araujo",
@@ -1038,7 +2410,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 12,
     "Tackling": 17,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 10,
+    "Creativity": 11,
+    "OffTheBall": 10,
+    "Flair": 9,
+    "Heading": 16,
+    "LongShots": 10
    },
    {
     "name": "Frimpong",
@@ -1049,7 +2428,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 14,
     "Tackling": 11,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 16,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 6,
+    "LongShots": 9
    },
    {
     "name": "Gravenberch",
@@ -1060,7 +2446,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 16,
     "Tackling": 13,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 12,
+    "LongShots": 10
    },
    {
     "name": "Mac Allister",
@@ -1071,7 +2464,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 16,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 15,
+    "OffTheBall": 16,
+    "Flair": 13,
+    "Heading": 10,
+    "LongShots": 13
    },
    {
     "name": "Gakpo",
@@ -1082,7 +2482,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 8,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 12,
+    "LongShots": 14
    },
    {
     "name": "Wirtz",
@@ -1093,7 +2500,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 18,
     "Tackling": 10,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 17,
+    "Creativity": 18,
+    "OffTheBall": 16,
+    "Flair": 18,
+    "Heading": 7,
+    "LongShots": 14
    },
    {
     "name": "Szoboszlai",
@@ -1104,7 +2518,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 16,
     "Tackling": 11,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 13,
+    "Creativity": 15,
+    "OffTheBall": 15,
+    "Flair": 15,
+    "Heading": 8,
+    "LongShots": 14
    },
    {
     "name": "Isak",
@@ -1115,7 +2536,130 @@ const teams = [
     "Finishing": 18,
     "Technique": 17,
     "Tackling": 6,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 17,
+    "Creativity": 15,
+    "OffTheBall": 18,
+    "Flair": 17,
+    "Heading": 12,
+    "LongShots": 10
+   }
+  ],
+  "bench": [
+   {
+    "name": "Gomez",
+    "num": 12,
+    "role": "side",
+    "Pace": 15,
+    "Passing": 13,
+    "Crossing": 13,
+    "Finishing": 1,
+    "Technique": 14,
+    "Tackling": 15,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 7,
+    "OffTheBall": 11,
+    "Flair": 5,
+    "Heading": 15,
+    "LongShots": 1
+   },
+   {
+    "name": "Endo",
+    "num": 3,
+    "role": "back",
+    "Pace": 12,
+    "Passing": 14,
+    "Crossing": 7,
+    "Finishing": 6,
+    "Technique": 13,
+    "Tackling": 16,
+    "Reflexes": 3,
+    "Stamina": 16,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 6,
+    "Heading": 15,
+    "LongShots": 6
+   },
+   {
+    "name": "Nyoni",
+    "num": 42,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 15,
+    "Crossing": 8,
+    "Finishing": 8,
+    "Technique": 15,
+    "Tackling": 8,
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 6,
+    "LongShots": 9
+   },
+   {
+    "name": "Chiesa",
+    "num": 14,
+    "role": "mid",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 14,
+    "Finishing": 13,
+    "Technique": 14,
+    "Tackling": 6,
+    "Reflexes": 2,
+    "Stamina": 12,
+    "Dribbling": 16,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 9,
+    "LongShots": 13
+   },
+   {
+    "name": "Barcola",
+    "num": 13,
+    "role": "wing",
+    "Pace": 17,
+    "Passing": 14,
+    "Crossing": 13,
+    "Finishing": 13,
+    "Technique": 16,
+    "Tackling": 5,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 16,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 11,
+    "LongShots": 12
+   },
+   {
+    "name": "Ekitiké",
+    "num": 22,
+    "role": "nine",
+    "Pace": 16,
+    "Passing": 15,
+    "Crossing": 10,
+    "Finishing": 14,
+    "Technique": 16,
+    "Tackling": 7,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 14,
+    "LongShots": 13
    }
   ]
  },
@@ -1145,7 +2689,14 @@ const teams = [
     "Finishing": 2,
     "Technique": 12,
     "Tackling": 2,
-    "Reflexes": 19
+    "Reflexes": 19,
+    "Stamina": 12,
+    "Dribbling": 2,
+    "Creativity": 15,
+    "OffTheBall": 6,
+    "Flair": 13,
+    "Heading": 8,
+    "LongShots": 2
    },
    {
     "name": "Timber",
@@ -1156,7 +2707,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 15,
     "Tackling": 16,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 7
    },
    {
     "name": "Saliba",
@@ -1167,7 +2725,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 16,
     "Tackling": 18,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 8,
+    "Flair": 11,
+    "Heading": 16,
+    "LongShots": 11
    },
    {
     "name": "Gabriel",
@@ -1178,7 +2743,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 13,
     "Tackling": 18,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 10,
+    "Creativity": 13,
+    "OffTheBall": 9,
+    "Flair": 8,
+    "Heading": 19,
+    "LongShots": 7
    },
    {
     "name": "White",
@@ -1189,7 +2761,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 14,
+    "LongShots": 9
    },
    {
     "name": "Ødegaard",
@@ -1200,7 +2779,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 19,
     "Tackling": 10,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 17,
+    "Creativity": 19,
+    "OffTheBall": 17,
+    "Flair": 16,
+    "Heading": 8,
+    "LongShots": 16
    },
    {
     "name": "Rice",
@@ -1211,7 +2797,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 17,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 10,
+    "Heading": 14,
+    "LongShots": 12
    },
    {
     "name": "Bruno Guimarães",
@@ -1222,7 +2815,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 18,
     "Tackling": 14,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 17,
+    "Dribbling": 16,
+    "Creativity": 17,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 10,
+    "LongShots": 11
    },
    {
     "name": "Saka",
@@ -1233,7 +2833,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 17,
     "Tackling": 10,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 17,
+    "Dribbling": 17,
+    "Creativity": 15,
+    "OffTheBall": 17,
+    "Flair": 16,
+    "Heading": 9,
+    "LongShots": 17
    },
    {
     "name": "Eze",
@@ -1244,7 +2851,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 7,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 16,
+    "OffTheBall": 16,
+    "Flair": 18,
+    "Heading": 6,
+    "LongShots": 15
    },
    {
     "name": "Havertz",
@@ -1255,7 +2869,130 @@ const teams = [
     "Finishing": 13,
     "Technique": 17,
     "Tackling": 10,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 17,
+    "Flair": 14,
+    "Heading": 15,
+    "LongShots": 11
+   }
+  ],
+  "bench": [
+   {
+    "name": "Calafiori",
+    "num": 33,
+    "role": "side",
+    "Pace": 14,
+    "Passing": 15,
+    "Crossing": 12,
+    "Finishing": 9,
+    "Technique": 15,
+    "Tackling": 15,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 14,
+    "LongShots": 12
+   },
+   {
+    "name": "Hincapié",
+    "num": 13,
+    "role": "back",
+    "Pace": 16,
+    "Passing": 14,
+    "Crossing": 11,
+    "Finishing": 7,
+    "Technique": 13,
+    "Tackling": 17,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 11,
+    "Flair": 11,
+    "Heading": 13,
+    "LongShots": 7
+   },
+   {
+    "name": "Zubimendi",
+    "num": 36,
+    "role": "mid",
+    "Pace": 11,
+    "Passing": 16,
+    "Crossing": 10,
+    "Finishing": 11,
+    "Technique": 15,
+    "Tackling": 15,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 10,
+    "Heading": 14,
+    "LongShots": 13
+   },
+   {
+    "name": "Madueke",
+    "num": 20,
+    "role": "mid",
+    "Pace": 16,
+    "Passing": 13,
+    "Crossing": 13,
+    "Finishing": 13,
+    "Technique": 15,
+    "Tackling": 5,
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 11,
+    "LongShots": 13
+   },
+   {
+    "name": "Tzolis",
+    "num": 14,
+    "role": "wing",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 15,
+    "Finishing": 15,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 15,
+    "Heading": 8,
+    "LongShots": 11
+   },
+   {
+    "name": "Gyökeres",
+    "num": 15,
+    "role": "nine",
+    "Pace": 16,
+    "Passing": 13,
+    "Crossing": 10,
+    "Finishing": 16,
+    "Technique": 13,
+    "Tackling": 8,
+    "Reflexes": 3,
+    "Stamina": 18,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 13,
+    "Heading": 13,
+    "LongShots": 12
    }
   ]
  },
@@ -1285,7 +3022,14 @@ const teams = [
     "Finishing": 1,
     "Technique": 12,
     "Tackling": 3,
-    "Reflexes": 19
+    "Reflexes": 19,
+    "Stamina": 12,
+    "Dribbling": 3,
+    "Creativity": 7,
+    "OffTheBall": 11,
+    "Flair": 8,
+    "Heading": 5,
+    "LongShots": 1
    },
    {
     "name": "Colwill",
@@ -1296,7 +3040,14 @@ const teams = [
     "Finishing": 5,
     "Technique": 15,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 11,
+    "Flair": 6,
+    "Heading": 15,
+    "LongShots": 2
    },
    {
     "name": "Fofana",
@@ -1307,7 +3058,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 16,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 10,
+    "Heading": 16,
+    "LongShots": 5
    },
    {
     "name": "Lacroix",
@@ -1318,7 +3076,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 8,
+    "Flair": 12,
+    "Heading": 15,
+    "LongShots": 6
    },
    {
     "name": "James",
@@ -1329,7 +3094,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 11,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 11
    },
    {
     "name": "Henderson",
@@ -1340,7 +3112,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 14,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 7,
+    "Heading": 10,
+    "LongShots": 9
    },
    {
     "name": "Caicedo",
@@ -1351,7 +3130,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 14,
     "Tackling": 18,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 20,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 9,
+    "LongShots": 12
    },
    {
     "name": "Neto",
@@ -1362,7 +3148,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 5,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 18,
+    "Creativity": 11,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 7,
+    "LongShots": 13
    },
    {
     "name": "Palmer",
@@ -1373,7 +3166,14 @@ const teams = [
     "Finishing": 18,
     "Technique": 18,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 17,
+    "Dribbling": 17,
+    "Creativity": 16,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 8,
+    "LongShots": 15
    },
    {
     "name": "João Pedro",
@@ -1384,7 +3184,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 12
    },
    {
     "name": "Rogers",
@@ -1395,7 +3202,130 @@ const teams = [
     "Finishing": 14,
     "Technique": 16,
     "Tackling": 9,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 18,
+    "Heading": 8,
+    "LongShots": 16
+   }
+  ],
+  "bench": [
+   {
+    "name": "Gusto",
+    "num": 27,
+    "role": "side",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 15,
+    "Finishing": 6,
+    "Technique": 13,
+    "Tackling": 13,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 10,
+    "Creativity": 11,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 10,
+    "LongShots": 9
+   },
+   {
+    "name": "Hato",
+    "num": 21,
+    "role": "back",
+    "Pace": 14,
+    "Passing": 12,
+    "Crossing": 12,
+    "Finishing": 7,
+    "Technique": 14,
+    "Tackling": 13,
+    "Reflexes": 4,
+    "Stamina": 14,
+    "Dribbling": 10,
+    "Creativity": 11,
+    "OffTheBall": 11,
+    "Flair": 12,
+    "Heading": 12,
+    "LongShots": 10
+   },
+   {
+    "name": "Lavia",
+    "num": 45,
+    "role": "mid",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 7,
+    "Finishing": 8,
+    "Technique": 15,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 7,
+    "LongShots": 11
+   },
+   {
+    "name": "Estêvão",
+    "num": 41,
+    "role": "mid",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 15,
+    "Finishing": 13,
+    "Technique": 17,
+    "Tackling": 5,
+    "Reflexes": 1,
+    "Stamina": 11,
+    "Dribbling": 18,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 8,
+    "LongShots": 10
+   },
+   {
+    "name": "Welbeck",
+    "num": 12,
+    "role": "wing",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 8,
+    "Finishing": 14,
+    "Technique": 14,
+    "Tackling": 8,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 14,
+    "Heading": 15,
+    "LongShots": 9
+   },
+   {
+    "name": "Emegha",
+    "num": 13,
+    "role": "nine",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 8,
+    "Finishing": 14,
+    "Technique": 12,
+    "Tackling": 5,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 8,
+    "OffTheBall": 16,
+    "Flair": 13,
+    "Heading": 11,
+    "LongShots": 11
    }
   ]
  },
@@ -1425,7 +3355,14 @@ const teams = [
     "Finishing": 1,
     "Technique": 12,
     "Tackling": 13,
-    "Reflexes": 15
+    "Reflexes": 15,
+    "Stamina": 12,
+    "Dribbling": 1,
+    "Creativity": 11,
+    "OffTheBall": 12,
+    "Flair": 1,
+    "Heading": 12,
+    "LongShots": 3
    },
    {
     "name": "Shaw",
@@ -1436,7 +3373,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 14,
     "Tackling": 13,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 10,
+    "Heading": 13,
+    "LongShots": 6
    },
    {
     "name": "de Ligt",
@@ -1447,7 +3391,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 12,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 9,
+    "Creativity": 10,
+    "OffTheBall": 7,
+    "Flair": 5,
+    "Heading": 16,
+    "LongShots": 10
    },
    {
     "name": "Martínez",
@@ -1458,7 +3409,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 15,
     "Tackling": 16,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 9,
+    "Creativity": 14,
+    "OffTheBall": 8,
+    "Flair": 10,
+    "Heading": 13,
+    "LongShots": 6
    },
    {
     "name": "Amad",
@@ -1469,7 +3427,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 6,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 16,
+    "Heading": 3,
+    "LongShots": 14
    },
    {
     "name": "Tielemans",
@@ -1480,7 +3445,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 17,
     "Tackling": 12,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 18,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 14
    },
    {
     "name": "Fernandes",
@@ -1491,7 +3463,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 18,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 20,
+    "Dribbling": 11,
+    "Creativity": 18,
+    "OffTheBall": 16,
+    "Flair": 17,
+    "Heading": 9,
+    "LongShots": 15
    },
    {
     "name": "Mount",
@@ -1502,7 +3481,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 14,
     "Tackling": 10,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 18,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 16,
+    "Flair": 13,
+    "Heading": 6,
+    "LongShots": 12
    },
    {
     "name": "Mbeumo",
@@ -1513,7 +3499,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 15,
     "Tackling": 6,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 8,
+    "LongShots": 13
    },
    {
     "name": "Matheus Cunha",
@@ -1524,7 +3517,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 16,
     "Tackling": 6,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 18,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 17,
+    "Heading": 11,
+    "LongShots": 15
    },
    {
     "name": "Rashford",
@@ -1535,7 +3535,130 @@ const teams = [
     "Finishing": 15,
     "Technique": 15,
     "Tackling": 4,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 15,
+    "Creativity": 13,
+    "OffTheBall": 16,
+    "Flair": 16,
+    "Heading": 12,
+    "LongShots": 13
+   }
+  ],
+  "bench": [
+   {
+    "name": "Mazraoui",
+    "num": 3,
+    "role": "side",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 12,
+    "Finishing": 9,
+    "Technique": 16,
+    "Tackling": 14,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 12
+   },
+   {
+    "name": "Maguire",
+    "num": 5,
+    "role": "back",
+    "Pace": 12,
+    "Passing": 13,
+    "Crossing": 7,
+    "Finishing": 8,
+    "Technique": 13,
+    "Tackling": 15,
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 10,
+    "Creativity": 12,
+    "OffTheBall": 7,
+    "Flair": 9,
+    "Heading": 17,
+    "LongShots": 7
+   },
+   {
+    "name": "Mainoo",
+    "num": 37,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 14,
+    "Crossing": 9,
+    "Finishing": 13,
+    "Technique": 16,
+    "Tackling": 12,
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 10,
+    "LongShots": 9
+   },
+   {
+    "name": "Baleba",
+    "num": 12,
+    "role": "mid",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 12,
+    "Finishing": 9,
+    "Technique": 14,
+    "Tackling": 15,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 11,
+    "Flair": 14,
+    "Heading": 10,
+    "LongShots": 13
+   },
+   {
+    "name": "Dorgu",
+    "num": 13,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 11,
+    "Crossing": 12,
+    "Finishing": 11,
+    "Technique": 13,
+    "Tackling": 12,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 10,
+    "OffTheBall": 15,
+    "Flair": 11,
+    "Heading": 10,
+    "LongShots": 7
+   },
+   {
+    "name": "Šeško",
+    "num": 30,
+    "role": "nine",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 7,
+    "Finishing": 14,
+    "Technique": 14,
+    "Tackling": 8,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 11,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 15,
+    "LongShots": 14
    }
   ]
  },
@@ -1565,7 +3688,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 11,
-    "Reflexes": 12
+    "Reflexes": 12,
+    "Stamina": 10,
+    "Dribbling": 12,
+    "Creativity": 15,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 10,
+    "LongShots": 7
    },
    {
     "name": "Davies",
@@ -1576,7 +3706,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 13,
     "Tackling": 13,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 16,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 9,
+    "LongShots": 10
    },
    {
     "name": "Upamecano",
@@ -1587,7 +3724,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 13,
     "Tackling": 17,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 12,
+    "Creativity": 16,
+    "OffTheBall": 9,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 8
    },
    {
     "name": "Tah",
@@ -1598,7 +3742,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 12,
     "Tackling": 13,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 10,
+    "Creativity": 13,
+    "OffTheBall": 9,
+    "Flair": 8,
+    "Heading": 16,
+    "LongShots": 8
    },
    {
     "name": "Kimmich",
@@ -1609,7 +3760,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 16,
     "Tackling": 13,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 18,
+    "Dribbling": 13,
+    "Creativity": 18,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 12,
+    "LongShots": 14
    },
    {
     "name": "Gnabry",
@@ -1620,7 +3778,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 15,
     "Tackling": 9,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 15
    },
    {
     "name": "Musiala",
@@ -1631,7 +3796,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 18,
     "Tackling": 11,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 19,
+    "Creativity": 15,
+    "OffTheBall": 14,
+    "Flair": 18,
+    "Heading": 13,
+    "LongShots": 14
    },
    {
     "name": "Laimer",
@@ -1642,7 +3814,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 12,
     "Tackling": 17,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 17,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 10,
+    "Heading": 8,
+    "LongShots": 12
    },
    {
     "name": "Díaz",
@@ -1653,7 +3832,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 17,
     "Tackling": 9,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 17,
+    "Creativity": 15,
+    "OffTheBall": 16,
+    "Flair": 16,
+    "Heading": 13,
+    "LongShots": 14
    },
    {
     "name": "Olise",
@@ -1664,7 +3850,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 18,
     "Tackling": 9,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 18,
+    "Creativity": 18,
+    "OffTheBall": 17,
+    "Flair": 17,
+    "Heading": 8,
+    "LongShots": 17
    },
    {
     "name": "Kane",
@@ -1675,7 +3868,130 @@ const teams = [
     "Finishing": 19,
     "Technique": 17,
     "Tackling": 9,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 16,
+    "Dribbling": 14,
+    "Creativity": 18,
+    "OffTheBall": 17,
+    "Flair": 12,
+    "Heading": 17,
+    "LongShots": 17
+   }
+  ],
+  "bench": [
+   {
+    "name": "Stanišić",
+    "num": 44,
+    "role": "side",
+    "Pace": 15,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 8,
+    "Technique": 12,
+    "Tackling": 15,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 12,
+    "Flair": 11,
+    "Heading": 14,
+    "LongShots": 7
+   },
+   {
+    "name": "Kim Min-Jae",
+    "num": 3,
+    "role": "back",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 7,
+    "Finishing": 6,
+    "Technique": 12,
+    "Tackling": 16,
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 10,
+    "Creativity": 13,
+    "OffTheBall": 8,
+    "Flair": 8,
+    "Heading": 15,
+    "LongShots": 7
+   },
+   {
+    "name": "Pavlović",
+    "num": 45,
+    "role": "mid",
+    "Pace": 12,
+    "Passing": 17,
+    "Crossing": 13,
+    "Finishing": 8,
+    "Technique": 15,
+    "Tackling": 12,
+    "Reflexes": 2,
+    "Stamina": 17,
+    "Dribbling": 12,
+    "Creativity": 15,
+    "OffTheBall": 9,
+    "Flair": 12,
+    "Heading": 11,
+    "LongShots": 12
+   },
+   {
+    "name": "Saibari",
+    "num": 12,
+    "role": "mid",
+    "Pace": 14,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 13,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 14,
+    "Creativity": 15,
+    "OffTheBall": 12,
+    "Flair": 17,
+    "Heading": 13,
+    "LongShots": 12
+   },
+   {
+    "name": "Karl",
+    "num": 42,
+    "role": "wing",
+    "Pace": 12,
+    "Passing": 13,
+    "Crossing": 12,
+    "Finishing": 12,
+    "Technique": 16,
+    "Tackling": 6,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 16,
+    "Creativity": 13,
+    "OffTheBall": 12,
+    "Flair": 16,
+    "Heading": 6,
+    "LongShots": 16
+   },
+   {
+    "name": "Heinz",
+    "num": 13,
+    "role": "nine",
+    "Pace": 13,
+    "Passing": 9,
+    "Crossing": 12,
+    "Finishing": 13,
+    "Technique": 11,
+    "Tackling": 7,
+    "Reflexes": 3,
+    "Stamina": 12,
+    "Dribbling": 11,
+    "Creativity": 10,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 11,
+    "LongShots": 12
    }
   ]
  },
@@ -1705,7 +4021,14 @@ const teams = [
     "Finishing": 5,
     "Technique": 9,
     "Tackling": 6,
-    "Reflexes": 19
+    "Reflexes": 19,
+    "Stamina": 11,
+    "Dribbling": 7,
+    "Creativity": 10,
+    "OffTheBall": 6,
+    "Flair": 8,
+    "Heading": 6,
+    "LongShots": 6
    },
    {
     "name": "Schlotterbeck",
@@ -1716,7 +4039,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 14,
     "Tackling": 17,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 12,
+    "Creativity": 16,
+    "OffTheBall": 10,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 13
    },
    {
     "name": "Can",
@@ -1727,7 +4057,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 13,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 14
    },
    {
     "name": "Bensebaini",
@@ -1738,7 +4075,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 15,
     "Tackling": 15,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 16,
+    "LongShots": 9
    },
    {
     "name": "Anton",
@@ -1749,7 +4093,14 @@ const teams = [
     "Finishing": 6,
     "Technique": 12,
     "Tackling": 15,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 10,
+    "Flair": 8,
+    "Heading": 14,
+    "LongShots": 8
    },
    {
     "name": "Sabitzer",
@@ -1760,7 +4111,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 13,
     "Tackling": 12,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 12,
+    "Creativity": 13,
+    "OffTheBall": 16,
+    "Flair": 12,
+    "Heading": 10,
+    "LongShots": 16
    },
    {
     "name": "Nmecha",
@@ -1771,7 +4129,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 16,
     "Tackling": 13,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 15,
+    "Dribbling": 16,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 13,
+    "LongShots": 15
    },
    {
     "name": "Veerman",
@@ -1782,7 +4147,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 17,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 11,
+    "LongShots": 16
    },
    {
     "name": "Beier",
@@ -1793,7 +4165,14 @@ const teams = [
     "Finishing": 14,
     "Technique": 13,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 13,
+    "Heading": 13,
+    "LongShots": 13
    },
    {
     "name": "Nwaneri",
@@ -1804,7 +4183,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 8,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 16,
+    "Heading": 7,
+    "LongShots": 14
    },
    {
     "name": "Guirassy",
@@ -1815,7 +4201,130 @@ const teams = [
     "Finishing": 17,
     "Technique": 15,
     "Tackling": 8,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 13,
+    "Creativity": 14,
+    "OffTheBall": 16,
+    "Flair": 13,
+    "Heading": 16,
+    "LongShots": 13
+   }
+  ],
+  "bench": [
+   {
+    "name": "Ryerson",
+    "num": 26,
+    "role": "side",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 16,
+    "Finishing": 8,
+    "Technique": 11,
+    "Tackling": 14,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 11,
+    "Heading": 12,
+    "LongShots": 10
+   },
+   {
+    "name": "Verlaat",
+    "num": 12,
+    "role": "back",
+    "Pace": 11,
+    "Passing": 7,
+    "Crossing": 6,
+    "Finishing": 7,
+    "Technique": 7,
+    "Tackling": 12,
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 6,
+    "Creativity": 8,
+    "OffTheBall": 6,
+    "Flair": 5,
+    "Heading": 15,
+    "LongShots": 5
+   },
+   {
+    "name": "Svensson",
+    "num": 24,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 13,
+    "Crossing": 13,
+    "Finishing": 8,
+    "Technique": 13,
+    "Tackling": 12,
+    "Reflexes": 1,
+    "Stamina": 18,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 11,
+    "LongShots": 10
+   },
+   {
+    "name": "Silva",
+    "num": 21,
+    "role": "mid",
+    "Pace": 14,
+    "Passing": 12,
+    "Crossing": 9,
+    "Finishing": 14,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 14,
+    "LongShots": 12
+   },
+   {
+    "name": "Konstantelias",
+    "num": 13,
+    "role": "wing",
+    "Pace": 13,
+    "Passing": 15,
+    "Crossing": 11,
+    "Finishing": 9,
+    "Technique": 17,
+    "Tackling": 7,
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 16,
+    "Creativity": 15,
+    "OffTheBall": 15,
+    "Flair": 17,
+    "Heading": 8,
+    "LongShots": 9
+   },
+   {
+    "name": "Sumbu",
+    "num": 15,
+    "role": "nine",
+    "Pace": 15,
+    "Passing": 10,
+    "Crossing": 9,
+    "Finishing": 11,
+    "Technique": 10,
+    "Tackling": 8,
+    "Reflexes": 1,
+    "Stamina": 11,
+    "Dribbling": 10,
+    "Creativity": 10,
+    "OffTheBall": 15,
+    "Flair": 7,
+    "Heading": 10,
+    "LongShots": 8
    }
   ]
  },
@@ -1845,7 +4354,14 @@ const teams = [
     "Finishing": 3,
     "Technique": 11,
     "Tackling": 2,
-    "Reflexes": 17
+    "Reflexes": 17,
+    "Stamina": 12,
+    "Dribbling": 1,
+    "Creativity": 13,
+    "OffTheBall": 7,
+    "Flair": 3,
+    "Heading": 10,
+    "LongShots": 3
    },
    {
     "name": "Dimarco",
@@ -1856,7 +4372,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 12,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 11,
+    "Creativity": 16,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 11,
+    "LongShots": 17
    },
    {
     "name": "Bastoni",
@@ -1867,7 +4390,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 16,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 12,
+    "Creativity": 16,
+    "OffTheBall": 12,
+    "Flair": 12,
+    "Heading": 15,
+    "LongShots": 8
    },
    {
     "name": "Akanji",
@@ -1878,7 +4408,14 @@ const teams = [
     "Finishing": 7,
     "Technique": 12,
     "Tackling": 15,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 17,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 9,
+    "Flair": 9,
+    "Heading": 14,
+    "LongShots": 11
    },
    {
     "name": "Stones",
@@ -1889,7 +4426,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 16,
     "Tackling": 16,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 12,
+    "Heading": 14,
+    "LongShots": 6
    },
    {
     "name": "Çalhanoğlu",
@@ -1900,7 +4444,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 13,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 17,
+    "OffTheBall": 12,
+    "Flair": 16,
+    "Heading": 6,
+    "LongShots": 17
    },
    {
     "name": "Barella",
@@ -1911,7 +4462,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 16,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 17,
+    "Dribbling": 14,
+    "Creativity": 16,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 6,
+    "LongShots": 14
    },
    {
     "name": "Mkhitaryan",
@@ -1922,7 +4480,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 13,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 12,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 10,
+    "LongShots": 13
    },
    {
     "name": "Thuram",
@@ -1933,7 +4498,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 17,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 17,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 17,
+    "Heading": 13,
+    "LongShots": 14
    },
    {
     "name": "Luís Henrique",
@@ -1944,7 +4516,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 14,
     "Tackling": 7,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 13,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 11,
+    "Flair": 15,
+    "Heading": 10,
+    "LongShots": 12
    },
    {
     "name": "Martínez",
@@ -1955,7 +4534,130 @@ const teams = [
     "Finishing": 17,
     "Technique": 16,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 19,
+    "Dribbling": 14,
+    "Creativity": 12,
+    "OffTheBall": 16,
+    "Flair": 17,
+    "Heading": 16,
+    "LongShots": 15
+   }
+  ],
+  "bench": [
+   {
+    "name": "Pavard",
+    "num": 28,
+    "role": "side",
+    "Pace": 14,
+    "Passing": 14,
+    "Crossing": 11,
+    "Finishing": 9,
+    "Technique": 12,
+    "Tackling": 15,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 10,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 11,
+    "Heading": 15,
+    "LongShots": 13
+   },
+   {
+    "name": "Bisseck",
+    "num": 31,
+    "role": "back",
+    "Pace": 14,
+    "Passing": 13,
+    "Crossing": 9,
+    "Finishing": 10,
+    "Technique": 12,
+    "Tackling": 16,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 11,
+    "OffTheBall": 11,
+    "Flair": 11,
+    "Heading": 16,
+    "LongShots": 13
+   },
+   {
+    "name": "Jones",
+    "num": 12,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 15,
+    "Crossing": 12,
+    "Finishing": 10,
+    "Technique": 17,
+    "Tackling": 10,
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 15,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 8,
+    "LongShots": 11
+   },
+   {
+    "name": "Zieliński",
+    "num": 7,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 16,
+    "Crossing": 14,
+    "Finishing": 12,
+    "Technique": 17,
+    "Tackling": 8,
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 12,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 7,
+    "LongShots": 15
+   },
+   {
+    "name": "Carlos Augusto",
+    "num": 30,
+    "role": "wing",
+    "Pace": 15,
+    "Passing": 14,
+    "Crossing": 14,
+    "Finishing": 12,
+    "Technique": 14,
+    "Tackling": 14,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 15,
+    "Flair": 13,
+    "Heading": 14,
+    "LongShots": 13
+   },
+   {
+    "name": "Bonny",
+    "num": 14,
+    "role": "nine",
+    "Pace": 15,
+    "Passing": 13,
+    "Crossing": 9,
+    "Finishing": 14,
+    "Technique": 15,
+    "Tackling": 9,
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 13,
+    "LongShots": 10
    }
   ]
  },
@@ -1985,7 +4687,14 @@ const teams = [
     "Finishing": 1,
     "Technique": 12,
     "Tackling": 13,
-    "Reflexes": 17
+    "Reflexes": 17,
+    "Stamina": 16,
+    "Dribbling": 6,
+    "Creativity": 13,
+    "OffTheBall": 1,
+    "Flair": 6,
+    "Heading": 6,
+    "LongShots": 10
    },
    {
     "name": "Estupiñán",
@@ -1996,7 +4705,14 @@ const teams = [
     "Finishing": 9,
     "Technique": 13,
     "Tackling": 15,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 18,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 13,
+    "Flair": 12,
+    "Heading": 10,
+    "LongShots": 13
    },
    {
     "name": "Gila",
@@ -2007,7 +4723,14 @@ const teams = [
     "Finishing": 5,
     "Technique": 14,
     "Tackling": 15,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 7,
+    "Flair": 13,
+    "Heading": 15,
+    "LongShots": 5
    },
    {
     "name": "Gabbia",
@@ -2018,7 +4741,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 13,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 8,
+    "Creativity": 12,
+    "OffTheBall": 11,
+    "Flair": 4,
+    "Heading": 15,
+    "LongShots": 7
    },
    {
     "name": "Saelemaekers",
@@ -2029,7 +4759,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 15,
     "Tackling": 13,
-    "Reflexes": 4
+    "Reflexes": 4,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 15,
+    "Heading": 9,
+    "LongShots": 13
    },
    {
     "name": "Loftus-Cheek",
@@ -2040,7 +4777,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 13,
     "Tackling": 13,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 10,
+    "Heading": 14,
+    "LongShots": 13
    },
    {
     "name": "Modrić",
@@ -2051,7 +4795,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 19,
     "Tackling": 9,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 11,
+    "Dribbling": 16,
+    "Creativity": 19,
+    "OffTheBall": 16,
+    "Flair": 15,
+    "Heading": 7,
+    "LongShots": 13
    },
    {
     "name": "Musah",
@@ -2062,7 +4813,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 17,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 7,
+    "Heading": 10,
+    "LongShots": 11
    },
    {
     "name": "Rabiot",
@@ -2073,7 +4831,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 15,
     "Tackling": 16,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 18,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 10,
+    "Heading": 14,
+    "LongShots": 15
    },
    {
     "name": "Chukwueze",
@@ -2084,7 +4849,14 @@ const teams = [
     "Finishing": 11,
     "Technique": 12,
     "Tackling": 8,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 14,
+    "Creativity": 11,
+    "OffTheBall": 14,
+    "Flair": 14,
+    "Heading": 11,
+    "LongShots": 11
    },
    {
     "name": "Pulisic",
@@ -2095,7 +4867,130 @@ const teams = [
     "Finishing": 15,
     "Technique": 15,
     "Tackling": 7,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 16,
+    "Creativity": 15,
+    "OffTheBall": 18,
+    "Flair": 16,
+    "Heading": 5,
+    "LongShots": 15
+   }
+  ],
+  "bench": [
+   {
+    "name": "Moreira",
+    "num": 13,
+    "role": "side",
+    "Pace": 17,
+    "Passing": 12,
+    "Crossing": 12,
+    "Finishing": 10,
+    "Technique": 14,
+    "Tackling": 7,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 15,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 15,
+    "Heading": 5,
+    "LongShots": 9
+   },
+   {
+    "name": "Tomori",
+    "num": 23,
+    "role": "back",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 7,
+    "Finishing": 7,
+    "Technique": 11,
+    "Tackling": 16,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 9,
+    "Creativity": 11,
+    "OffTheBall": 10,
+    "Flair": 7,
+    "Heading": 14,
+    "LongShots": 7
+   },
+   {
+    "name": "Hutchinson",
+    "num": 15,
+    "role": "mid",
+    "Pace": 14,
+    "Passing": 13,
+    "Crossing": 13,
+    "Finishing": 13,
+    "Technique": 16,
+    "Tackling": 10,
+    "Reflexes": 3,
+    "Stamina": 10,
+    "Dribbling": 16,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 5,
+    "LongShots": 13
+   },
+   {
+    "name": "Jashari",
+    "num": 30,
+    "role": "mid",
+    "Pace": 13,
+    "Passing": 14,
+    "Crossing": 14,
+    "Finishing": 12,
+    "Technique": 13,
+    "Tackling": 10,
+    "Reflexes": 1,
+    "Stamina": 14,
+    "Dribbling": 14,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 14,
+    "Heading": 5,
+    "LongShots": 12
+   },
+   {
+    "name": "Cissé",
+    "num": 17,
+    "role": "wing",
+    "Pace": 13,
+    "Passing": 11,
+    "Crossing": 10,
+    "Finishing": 11,
+    "Technique": 14,
+    "Tackling": 9,
+    "Reflexes": 4,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 11,
+    "OffTheBall": 10,
+    "Flair": 15,
+    "Heading": 8,
+    "LongShots": 11
+   },
+   {
+    "name": "Ramos",
+    "num": 18,
+    "role": "nine",
+    "Pace": 14,
+    "Passing": 13,
+    "Crossing": 10,
+    "Finishing": 15,
+    "Technique": 14,
+    "Tackling": 8,
+    "Reflexes": 2,
+    "Stamina": 16,
+    "Dribbling": 13,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 13,
+    "Heading": 15,
+    "LongShots": 12
    }
   ]
  },
@@ -2125,7 +5020,14 @@ const teams = [
     "Finishing": 2,
     "Technique": 8,
     "Tackling": 3,
-    "Reflexes": 20
+    "Reflexes": 20,
+    "Stamina": 15,
+    "Dribbling": 1,
+    "Creativity": 11,
+    "OffTheBall": 8,
+    "Flair": 9,
+    "Heading": 8,
+    "LongShots": 1
    },
    {
     "name": "Cambiaso",
@@ -2136,7 +5038,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 12,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 14,
+    "Dribbling": 13,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 10,
+    "Heading": 8,
+    "LongShots": 10
    },
    {
     "name": "Bremer",
@@ -2147,7 +5056,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 12,
     "Tackling": 16,
-    "Reflexes": 2
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 9,
+    "Creativity": 11,
+    "OffTheBall": 7,
+    "Flair": 7,
+    "Heading": 17,
+    "LongShots": 7
    },
    {
     "name": "Kalulu",
@@ -2158,7 +5074,14 @@ const teams = [
     "Finishing": 8,
     "Technique": 13,
     "Tackling": 15,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 6,
+    "Heading": 13,
+    "LongShots": 8
    },
    {
     "name": "McKennie",
@@ -2169,7 +5092,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 12,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 18,
+    "Dribbling": 12,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 12,
+    "Heading": 18,
+    "LongShots": 10
    },
    {
     "name": "Locatelli",
@@ -2180,7 +5110,14 @@ const teams = [
     "Finishing": 10,
     "Technique": 14,
     "Tackling": 17,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 16,
+    "Dribbling": 11,
+    "Creativity": 14,
+    "OffTheBall": 12,
+    "Flair": 13,
+    "Heading": 13,
+    "LongShots": 14
    },
    {
     "name": "Thuram",
@@ -2191,7 +5128,14 @@ const teams = [
     "Finishing": 12,
     "Technique": 15,
     "Tackling": 14,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 15,
+    "Dribbling": 14,
+    "Creativity": 13,
+    "OffTheBall": 15,
+    "Flair": 14,
+    "Heading": 14,
+    "LongShots": 14
    },
    {
     "name": "Woltemade",
@@ -2202,7 +5146,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 16,
     "Tackling": 9,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 16,
+    "Creativity": 15,
+    "OffTheBall": 13,
+    "Flair": 16,
+    "Heading": 14,
+    "LongShots": 12
    },
    {
     "name": "González",
@@ -2213,7 +5164,14 @@ const teams = [
     "Finishing": 15,
     "Technique": 15,
     "Tackling": 7,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 15,
+    "Creativity": 14,
+    "OffTheBall": 15,
+    "Flair": 15,
+    "Heading": 16,
+    "LongShots": 14
    },
    {
     "name": "Conceição",
@@ -2224,7 +5182,14 @@ const teams = [
     "Finishing": 13,
     "Technique": 16,
     "Tackling": 8,
-    "Reflexes": 1
+    "Reflexes": 1,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 13,
+    "OffTheBall": 14,
+    "Flair": 19,
+    "Heading": 6,
+    "LongShots": 14
    },
    {
     "name": "Yıldız",
@@ -2235,7 +5200,130 @@ const teams = [
     "Finishing": 14,
     "Technique": 17,
     "Tackling": 7,
-    "Reflexes": 3
+    "Reflexes": 3,
+    "Stamina": 13,
+    "Dribbling": 17,
+    "Creativity": 14,
+    "OffTheBall": 12,
+    "Flair": 17,
+    "Heading": 7,
+    "LongShots": 15
+   }
+  ],
+  "bench": [
+   {
+    "name": "Kelly",
+    "num": 6,
+    "role": "side",
+    "Pace": 14,
+    "Passing": 15,
+    "Crossing": 12,
+    "Finishing": 8,
+    "Technique": 12,
+    "Tackling": 14,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 10,
+    "Creativity": 10,
+    "OffTheBall": 10,
+    "Flair": 6,
+    "Heading": 14,
+    "LongShots": 7
+   },
+   {
+    "name": "Gatti",
+    "num": 4,
+    "role": "back",
+    "Pace": 13,
+    "Passing": 12,
+    "Crossing": 8,
+    "Finishing": 12,
+    "Technique": 12,
+    "Tackling": 15,
+    "Reflexes": 2,
+    "Stamina": 15,
+    "Dribbling": 9,
+    "Creativity": 12,
+    "OffTheBall": 13,
+    "Flair": 8,
+    "Heading": 16,
+    "LongShots": 9
+   },
+   {
+    "name": "Koopmeiners",
+    "num": 12,
+    "role": "mid",
+    "Pace": 12,
+    "Passing": 15,
+    "Crossing": 14,
+    "Finishing": 13,
+    "Technique": 14,
+    "Tackling": 14,
+    "Reflexes": 1,
+    "Stamina": 15,
+    "Dribbling": 12,
+    "Creativity": 14,
+    "OffTheBall": 13,
+    "Flair": 10,
+    "Heading": 10,
+    "LongShots": 16
+   },
+   {
+    "name": "Zhegrova",
+    "num": 11,
+    "role": "mid",
+    "Pace": 16,
+    "Passing": 14,
+    "Crossing": 14,
+    "Finishing": 13,
+    "Technique": 16,
+    "Tackling": 6,
+    "Reflexes": 1,
+    "Stamina": 12,
+    "Dribbling": 16,
+    "Creativity": 12,
+    "OffTheBall": 14,
+    "Flair": 17,
+    "Heading": 4,
+    "LongShots": 13
+   },
+   {
+    "name": "Kolo Muani",
+    "num": 13,
+    "role": "wing",
+    "Pace": 16,
+    "Passing": 12,
+    "Crossing": 9,
+    "Finishing": 15,
+    "Technique": 15,
+    "Tackling": 6,
+    "Reflexes": 2,
+    "Stamina": 14,
+    "Dribbling": 11,
+    "Creativity": 12,
+    "OffTheBall": 12,
+    "Flair": 16,
+    "Heading": 13,
+    "LongShots": 10
+   },
+   {
+    "name": "Ekhator",
+    "num": 14,
+    "role": "nine",
+    "Pace": 14,
+    "Passing": 9,
+    "Crossing": 7,
+    "Finishing": 12,
+    "Technique": 12,
+    "Tackling": 7,
+    "Reflexes": 2,
+    "Stamina": 12,
+    "Dribbling": 13,
+    "Creativity": 8,
+    "OffTheBall": 14,
+    "Flair": 11,
+    "Heading": 11,
+    "LongShots": 12
    }
   ]
  }

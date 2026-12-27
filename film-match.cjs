@@ -7,63 +7,46 @@ const doc={...stub,querySelector:s=>s==='canvas'?screen:stub,createElement:()=>c
 const games=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('saison.json.gz')));
 const clips=[
  {
-  "game": 75,
-  "start": 17076,
-  "stop": 18876,
-  "title": "City défend le corner et lance Haaland",
+  "game": 7,
+  "start": 2380,
+  "stop": 4300,
+  "title": "Six passes, Raya repousse et Dembélé suit",
   "stills": [
-   17596,
-   18680
+   4056
   ]
  },
  {
-  "game": 0,
-  "start": 19540,
-  "stop": 20860,
-  "title": "Une-deux et dribble de Gomes",
+  "game": 88,
+  "start": 2252,
+  "stop": 3212,
+  "title": "Deux une-deux dans l’axe, Gravenberch conclut",
   "stills": [
-   20288,
-   20660
+   2944
   ]
  },
  {
-  "game": 68,
-  "start": 3900,
-  "stop": 4860,
-  "title": "Martínez repousse le penalty de Mbappé",
+  "game": 24,
+  "start": 15972,
+  "stop": 16812,
+  "title": "Upamecano coupe l’action dans la surface",
+  "stills": []
+ },
+ {
+  "game": 34,
+  "start": 6872,
+  "stop": 8312,
+  "title": "Dédoublement, retrait et volée de Havertz",
   "stills": [
-   4368,
-   4600
+   8076
   ]
  },
  {
-  "game": 90,
-  "start": 3196,
-  "stop": 4156,
-  "title": "Pulisic suit sa frappe sur le poteau",
+  "game": 6,
+  "start": 19700,
+  "stop": 20900,
+  "title": "Barcola entre et égalise à la 83e",
   "stills": [
-   3928,
-   3992
-  ]
- },
- {
-  "game": 23,
-  "start": 20436,
-  "stop": 21516,
-  "title": "Coup franc dévié, Martínez surgit sur corner",
-  "stills": [
-   20912,
-   21324
-  ]
- },
- {
-  "game": 1,
-  "start": 4320,
-  "stop": 5160,
-  "title": "Tolisso en retard, Dembélé transforme",
-  "stills": [
-   4756,
-   5012
+   20224
   ]
  }
 ];

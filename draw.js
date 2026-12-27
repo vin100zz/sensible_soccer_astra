@@ -256,6 +256,11 @@ function draw(){
   box(475,bannerY-33,250,68,22,'#0a1729ed');label(state==='end'?'FIN DU MATCH':notice,600,bannerY,29,mint,'italic 900 SIZEpx Arial')
  }else marker();
  hud();
+ banners.forEach(({text,until},side)=>{
+  if(elapsed>=until)return;
+  const x=side?1000:200;
+  box(x-180,599,360,30,9,'#071826eb');label(text,x,614,14,mint);
+ });
 }
 let previous=performance.now(),painted;
 function frame(now){

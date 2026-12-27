@@ -5,8 +5,8 @@
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142c35;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:28px 20px}header{background:#102932;color:white;padding:25px;border-radius:16px}b{color:#057760}header b{color:#6bffcb;letter-spacing:2px}h1{margin:7px 0;font-size:clamp(23px,4vw,36px)}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:16px;margin:16px 0}article,details{background:white;border:1px solid #dce5e2;padding:20px;border-radius:14px}select,button{background:white;padding:9px;border-radius:8px;color:#14323a;border:1px solid #b4c9c4;font:inherit;max-width:100%}button,summary,select{cursor:pointer}button{background:#0b6252;color:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}svg{width:100%;display:block;border-radius:8px}small{color:#49646c;font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #e6eeed;text-align:left}th{position:sticky;top:0;background:#f2f6f5}tr:hover{background:#e2f5ed}.scroll{overflow:auto;max-height:490px}#list{min-width:880px}.bar{display:grid;grid-template-columns:45% 1fr 40px;align-items:center;margin:8px 0;gap:6px}.bar i{height:9px;background:#129477;border-radius:5px}.bar strong{text-align:right}details{margin:16px 0}summary{font-weight:bold}p{margin:10px 0}#note{min-height:44px}
 </style>
 <main>
-<header><b>SENSIBLE ASTRA　 /　 IA × IA</b><h1>Corners, penalties, contres et finition</h1><div id="stats"></div></header>
-<p>La référence 5aabeb6 et la version rééquilibrée jouent les mêmes 120 affiches avec les mêmes graines de départ. Le déroulement diverge dès que les décisions changent. Les filtres et la carte détaillent la nouvelle version.</p>
+<header><b>SENSIBLE ASTRA　 /　 IA × IA</b><h1>Construction, finition et fins de match</h1><div id="stats"></div></header>
+<p>La référence 6996335 et la version Spectacle jouent les mêmes 120 affiches avec les mêmes graines de départ. Le déroulement diverge dès que les décisions changent. Les filtres et la carte détaillent la nouvelle version.</p>
 <div class="grid">
 <article><h2>Évolution du jeu</h2><table><thead><tr><th>Indicateur</th><th>Avant</th><th>Après</th></tr></thead><tbody id="evolution"></tbody></table></article>
 <article><h2>Répartition des buts</h2><table><thead><tr><th>Catégorie</th><th>Avant</th><th>Après</th></tr></thead><tbody id="changes"></tbody></table></article>
@@ -14,7 +14,12 @@
 <p><small>Les postes correspondent au placement dans le jeu. Les deux relayeurs occupent les places de milieux les plus avancées.</small></p></article>
 <article><h2>Distance de frappe hors CSC</h2><table><thead><tr><th>Distance</th><th>Tirs</th><th>Buts</th><th>Réussite</th></tr></thead><tbody id="zones"></tbody></table><p id="dead"></p><small>Les coups francs indirects suivent les hors-jeux. Les fautes sur tacle donnent lieu à un coup franc direct ou à un penalty. Les CSC sont comptés séparément des buteurs.</small></article>
 </div>
+<div class="grid">
 <article><h2>Après la frappe</h2><div id="issues"></div></article>
+<article><h2>Gestes de la nouvelle version</h2>
+<table><thead><tr><th>Frappe</th><th>Tirs</th><th>Buts</th></tr></thead><tbody id="gestures"></tbody></table>
+<p id="highlights"></p><small>Un double arrêt correspond à deux interventions réussies du même gardien en moins de 2,1 secondes. Un tacle décisif est un tacle glissé réussi dans l’axe de la surface.</small></article>
+</div>
 <h2>Explorer les buts</h2><nav id="filters"></nav><b id="total"></b>
 <div class="grid">
 <article><h2>Positions de frappe</h2>
@@ -30,7 +35,7 @@
 <p>Chaque paire des 16 clubs joue une fois à difficulté normale. Un match dure trois minutes de jeu effectif. Les distances sont estimées en ramenant la longueur du terrain à 105 m. La carte montre les points de départ des frappes, avec le même sens d’attaque.</p>
 <p>Une contre-attaque progresse d’au moins 30 m vers le but en dix secondes de jeu maximum après récupération. Les autres frappes dans les cinq secondes après récupération sont classées séparément. Une phase sur corner, touche ou coup franc est retenue jusqu’à huit secondes et trois passes après la reprise. Le reste est classé en attaque placée.</p>
 <p>Une action collective comprend deux passes réussies ou plus sans perte du ballon. Un duo en compte une seule. Le décompte des tirs après corner retient toutes les frappes de la même possession dans les huit secondes. Une récupération suivie d’un tir sans passe n’implique pas forcément un dribble. La première intention correspond à un tir dans les 0,2 seconde de la réception. Le compteur de une-deux exige une remise en moins de 0,75 seconde avec un gain supérieur à 35 unités de terrain pour le premier passeur.</p>
-<p>Les catégories se recoupent entre tableaux. Pour les CSC, la carte indique le départ du ballon avant la déviation. Un but dévié est attribué au tireur si le moteur juge sa visée cadrée. Le filtre Geste privilégie la tête, puis la reprise, la déviation et enfin le dribble. Le type de dernière passe est celui choisi par le moteur. Une passe classique peut aussi être une remise. Les filtres s’appliquent à la carte, aux répartitions sous les filtres et au journal. Les deux tableaux du haut décrivent toute la saison.</p></details>
+<p>Les catégories se recoupent entre tableaux. Pour les CSC, la carte indique le départ du ballon avant la déviation. Un but dévié est attribué au tireur si le moteur juge sa visée cadrée. Le filtre Geste privilégie le type de frappe, puis la tête, puis la reprise, la déviation et enfin le dribble. Le type de dernière passe est celui choisi par le moteur. Une passe classique peut aussi être une remise. Les filtres s’appliquent à la carte, aux répartitions sous les filtres et au journal. Les deux tableaux du haut décrivent toute la saison.</p></details>
 </main>
 <script>
 const {totals:t,goals,shots,previous:old}=/*DATA*/null;
@@ -39,6 +44,11 @@ const pct=(n,d)=>d?(100*n/d).toFixed(1).replace('.',',')+' %':'—';
 const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 el('stats').textContent=[t.matches+' matchs',t.shots+' tirs',t.goals+' buts',(t.goals/t.matches).toFixed(2).replace('.',',')+' par match'].join('　 /　 ');
 el('issues').textContent=Object.entries(t.issues).map(([k,v])=>v+' × '+k).join('　·　 ');
+for(const key of ['ENROULÉ','LOB','VOLÉE','DEMI-VOLÉE']){
+ const tries=shots.filter(s=>s.technique===key);
+ el('gestures').insertAdjacentHTML('beforeend',row([key,tries.length,tries.filter(s=>s.goal).length]));
+}
+el('highlights').textContent=['CHANGEMENT','MONTÉE DU GARDIEN','DOUBLE ARRÊT','TACLE DÉCISIF','SAUVETAGE'].map(key=>key.toLowerCase()+' × '+(t.effects[key]||0)).join('  ·  ');
 function comparison(id,name,value){
  el(id).insertAdjacentHTML('beforeend',row([name,value(old)??0,value(t)??0]));
 }
@@ -49,9 +59,13 @@ for(const [name,get] of [
  ['Frappes dans les 8 s après corner',s=>s.cornerShots],['Tirs en contre',s=>s.counterShots],
  ['Coups francs sur faute',s=>s.events['COUP FRANC']],['Penalties',s=>s.events.PENALTY],
  ['Arrêts repoussés',s=>s.effects?.PARADE],['Déviations',s=>s.effects?.['DÉVIATION']],
+ ['0 – 0',s=>s.nil],['4 buts ou plus',s=>s.festival],['Les deux équipes marquent',s=>s.both],
+ ['Matches avec 60 s sans frappe',s=>s.quiet],
+ ['Menés d’un but à la 75ᵉ sans tir ensuite',s=>s.silent+' / '+s.behind],
+ ['Passes simples interceptées immédiatement',s=>s.instant+' / '+s.simple],
  ['Montants touchés',s=>(s.effects?.POTEAU||0)+(s.effects?.BARRE||0)]
 ])comparison('evolution',name,get);
-for(const key of ['Avant-centre','Ailier','Relayeur / offensif','Milieu défensif','Latéral','Défenseur central','CSC'])comparison('changes',key,s=>s.poste[key]);
+for(const key of ['Avant-centre','Ailier','Relayeur / offensif','Milieu défensif','Latéral','Défenseur central','Gardien','CSC'])comparison('changes',key,s=>s.poste[key]);
 for(const key of ['Attaque placée','Contre-attaque','Corner','Coup franc direct','Suite de coup franc','Penalty'])comparison('changes',key,s=>s.phase[key]);
 comparison('changes','Têtes',s=>s.headers);
 comparison('changes','Reprises sur ballon libre',s=>s.rebounds);
@@ -65,7 +79,7 @@ for(const key of ['Moins de 11 m','11 à moins de 18 m','18 m et plus']){
 }
 el('dead').textContent=(t.events.CORNER||0)+' corner(s) • '+(t.events['HORS-JEU']||0)+' hors-jeux • '+(t.finition.CSC||0)+' CSC';
 for(const g of goals){
- g.geste=g.tete?'Tête':g.reprise?'Reprise':g.deflected?'Déviation':g.dribble?'Après élimination':'Autre';
+ g.geste=g.technique||(g.tete?'Tête':g.reprise?'Reprise':g.deflected?'Déviation':g.dribble?'Après élimination':'Autre');
 }
 const fields={geste:'Geste',club:'Clubs',poste:'Postes',zone:'Distances',derniere:'Dernières passes',phase:'Phases',construction:'Construction',echange:'Une-deux',finition:'Finition'};
 const filters=Object.entries(fields).map(([k,label])=>{

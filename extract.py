@@ -18,19 +18,30 @@ for t in rows('clubs'):
     if uid not in teams: continue
     pool=teams[uid]
     squad=[None]*11
+    attributes='Pace Passing Crossing Finishing Technique Tackling Reflexes Stamina Dribbling Creativity OffTheBall Flair Heading LongShots'.split()
     for i,roles in [(0,'GK'),(10,'ST'),(1,'DL WBL'),(4,'DR WBR'),(2,'DC'),(3,'DC'),(8,'AML ML'),(9,'AMR MR'),(6,'DM MC'),(5,'MC AMC DM'),(7,'MC AMC DM')]:
         p=max(pool,key=lambda p:int(p['CurrentAbility'] or 0)+60*bool(set(roles.split())&set(p['Position'].split(', '))))
         pool.remove(p)
-        squad[i]=dict(name=p['Name'].split(',')[0],num=int(p['SquadNumber'] or 0),**{k:int(p[k] or 10) for k in 'Pace Passing Crossing Finishing Technique Tackling Reflexes'.split()})
+        squad[i]=dict(name=p['Name'].split(',')[0],num=int(p['SquadNumber'] or 0),**{k:int(p[k] or 10) for k in attributes})
     reserved = {p['num'] for p in squad}
     assigned = set()
     for i, player in enumerate(squad, 1):
         if not player['num'] or player['num'] in assigned:
             player['num'] = next(n for n in [i, *range(1,100)] if n not in reserved | assigned)
         assigned.add(player['num'])
+    # Keep the original XI. Select a reserve for each outfield role.
+    bench=[]
+    for role,positions in [('side','DL DR WBL WBR'),('back','DC'),('mid','DM MC'),('mid','AMC MC'),('wing','AMR AML MR ML'),('nine','ST')]:
+        r=max(pool,key=lambda a:int(a['CurrentAbility'] or 0)+60*bool(set(positions.split())&set(a['Position'].split(', '))))
+        pool.remove(r)
+        number=int(r['SquadNumber'] or 0)
+        if not number or number in assigned:
+            number=next(n for n in range(12,100) if n not in assigned)
+        assigned.add(number)
+        bench.append(dict(name=r['Name'].split(',')[0],num=number,role=role,**{key:int(r[key] or 10) for key in attributes}))
     def kit(side):
         return [t[side+k+'ColorRGB'] for k in ['KitMajor','KitMinor','ShortsMajor','SocksMajor']]
     shutil.copyfile(src/'web/clubs'/f'TCM1_{uid}.png',f'badges/{uid}.png')
-    data.append(dict(id=uid,code=codes[uid],name=t['ShortName'],home=kit('Home'),away=kit('Away'),players=squad))
+    data.append(dict(id=uid,code=codes[uid],name=t['ShortName'],home=kit('Home'),away=kit('Away'),players=squad,bench=bench))
 data.sort(key=lambda t:list(codes).index(t['id']))
 Path('teams.js').write_text('const teams = '+json.dumps(data,ensure_ascii=False,indent=1)+';\n',encoding='utf8')

@@ -8,7 +8,7 @@ function simulate(home,away,seed){
  Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
  const startSeed=seed;
  let events=[],effects=[],frame=0;
- incident=(type,p)=>effects.push({frame,type,name:p?.name,side:p?.side,x:Math.round(ball.x),y:Math.round(ball.y)});
+ incident=(type,p,detail)=>effects.push({frame,type,detail,name:p?.name,side:p?.side,x:Math.round(ball.x),y:Math.round(ball.y)});
  const record=(action,p)=>events.push({action,frame,time:elapsed,side:p.side,i:p.i,name:p.name,x:Math.round(p.x),y:Math.round(p.y),score:score.join('-')});
  const get=take,give=pass,kick=shoot,pause=stoppage,slide=tackle;
  take=p=>{
@@ -29,7 +29,7 @@ function simulate(home,away,seed){
   if(restart)event.restart=restart;
   if(owner.aerial&&possessionTime<.2)event.header=true;
   if(owner.rebound)event.rebound=true;
-  kick(power);
+  kick(power);event.technique=ball.technique;
  };
  stoppage=(name,side)=>{
   record(name,last);
