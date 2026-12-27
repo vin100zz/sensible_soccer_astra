@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Kick · Analyse des buts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142c35;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:28px 20px}header{background:#102932;color:white;padding:25px;border-radius:16px}b{color:#057760}header b{color:#6bffcb;letter-spacing:2px}h1{margin:7px 0;font-size:clamp(23px,4vw,36px)}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:16px;margin:16px 0}article,details{background:white;border:1px solid #dce5e2;padding:20px;border-radius:14px}select,button{background:white;padding:9px;border-radius:8px;color:#14323a;border:1px solid #b4c9c4;font:inherit;max-width:100%}button,summary,select{cursor:pointer}button{background:#0b6252;color:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}svg{width:100%;display:block;border-radius:8px}small{color:#49646c;font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #e6eeed;text-align:left}th{position:sticky;top:0;background:#f2f6f5}tr:hover{background:#e2f5ed}.scroll{overflow:auto;max-height:490px}#list{min-width:880px}.bar{display:grid;grid-template-columns:45% 1fr 40px;align-items:center;margin:8px 0;gap:6px}.bar i{height:9px;background:#129477;border-radius:5px}.bar strong{text-align:right}details{margin:16px 0}summary{font-weight:bold}p{margin:10px 0}#note{min-height:44px}
+</style>
+<main>
+<header><b>ASTRA KICK　 /　 IA × IA</b><h1>Avant et après les huit évolutions</h1><div id="stats"></div></header>
+<p>Les deux versions jouent les mêmes 120 affiches avec les mêmes graines de départ. Le déroulement diverge dès que les décisions changent. Les filtres et la carte détaillent la nouvelle version.</p>
+<div class="grid">
+<article><h2>Évolution du jeu</h2><table><thead><tr><th>Indicateur</th><th>Avant</th><th>Après</th></tr></thead><tbody id="evolution"></tbody></table></article>
+<article><h2>Répartition des buts</h2><table><thead><tr><th>Catégorie</th><th>Avant</th><th>Après</th></tr></thead><tbody id="changes"></tbody></table></article>
+<article><h2>Participation à la finition</h2><table><thead><tr><th>Rôle</th><th>Tirs</th><th>Buts</th><th>Part</th></tr></thead><tbody id="roles"></tbody></table>
+<p><small>Les postes correspondent au placement dans le jeu. Les deux relayeurs occupent les places de milieux les plus avancées.</small></p></article>
+<article><h2>Distance de frappe hors CSC</h2><table><thead><tr><th>Distance</th><th>Tirs</th><th>Buts</th><th>Réussite</th></tr></thead><tbody id="zones"></tbody></table><p id="dead"></p><small>Les coups francs indirects suivent les hors-jeux. Les fautes sur tacle donnent lieu à un coup franc direct ou à un penalty. Les CSC sont comptés séparément des buteurs.</small></article>
+</div>
+<article><h2>Après la frappe</h2><div id="issues"></div></article>
+<h2>Explorer les buts</h2><nav id="filters"></nav><b id="total"></b>
+<div class="grid">
+<article><h2>Positions de frappe</h2>
+<svg viewBox="-25 -3 50 34" role="img" aria-label="Tirs orientés vers le même but">
+<rect x="-25" y="-3" width="50" height="34" fill="#11604f"/>
+<path d="M-25 0 H25 M-3.66 0 V-1.6 H3.66 V0 M-20.16 0 V16.5 H20.16 V0 M-9.16 0 V5.5 H9.16 V0 M-7.31 16.5 Q0 23.8 7.31 16.5" stroke="#a4d5c6" stroke-width=".14" fill="none"/>
+<circle cy="11" r=".2" fill="white"/><g id="dots"></g></svg>
+<p><small>Jaune · buts sélectionnés　/　Gris · tirs sans but, tous matchs</small></p><div id="note">Survolez un but ou sélectionnez une ligne pour voir la circulation du ballon.</div></article>
+<article><h2>Dernière passe</h2><div id="last"></div><h2>Déroulement</h2><div id="phases"></div><p id="extra"></p></article>
+</div>
+<article><h2>Journal des buts</h2><div class="scroll"><table id="list"><thead><tr><th>Match</th><th>Min</th><th>Score</th><th>Club</th><th>Buteur</th><th>Passeur</th><th>Dist.</th><th>Dernière passe</th><th>Phase</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<details><summary>Comment lire ces résultats</summary>
+<p>Chaque paire des 16 clubs joue une fois à difficulté normale. Un match dure trois minutes de jeu effectif. Les distances sont estimées en ramenant la longueur du terrain à 105 m. La carte montre les points de départ des frappes, avec le même sens d’attaque.</p>
+<p>Une contre-attaque progresse d’au moins 30 m vers le but en dix secondes de jeu maximum après récupération. Les autres frappes dans les cinq secondes après récupération sont classées séparément. Une phase sur corner, touche ou coup franc est retenue jusqu’à huit secondes et trois passes après la reprise. Le reste est classé en attaque placée.</p>
+<p>Une action collective comprend deux passes réussies ou plus sans perte du ballon. Un duo en compte une seule. Une récupération suivie d’un tir sans passe n’implique pas forcément un dribble. La première intention correspond à un tir dans les 0,2 seconde de la réception. Le compteur de une-deux exige une remise en moins de 0,75 seconde avec un gain supérieur à 35 unités de terrain pour le premier passeur.</p>
+<p>Les catégories se recoupent entre tableaux. Pour les CSC, la carte indique le départ du ballon avant la déviation. Un but dévié est attribué au tireur si le moteur juge sa visée cadrée. Le filtre Geste privilégie la tête, puis la reprise, la déviation et enfin le dribble. Le type de dernière passe est celui choisi par le moteur. Une passe classique peut aussi être une remise. Les filtres s’appliquent à la carte, aux répartitions sous les filtres et au journal. Les deux tableaux du haut décrivent toute la saison.</p></details>
+</main>
+<script>
+const {totals:t,goals,shots,previous:old}=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const pct=(n,d)=>d?(100*n/d).toFixed(1).replace('.',',')+' %':'—';
+const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+el('stats').textContent=[t.matches+' matchs',t.shots+' tirs',t.goals+' buts',(t.goals/t.matches).toFixed(2).replace('.',',')+' par match'].join('　 /　 ');
+el('issues').textContent=Object.entries(t.issues).map(([k,v])=>v+' × '+k).join('　·　 ');
+function comparison(id,name,value){
+ el(id).insertAdjacentHTML('beforeend',row([name,value(old)??0,value(t)??0]));
+}
+for(const [name,get] of [
+ ['Buts',s=>s.goals],['Frappes',s=>s.shots],['Tirs convertis hors CSC',s=>s.strikeRate],['Frappes à 18 m ou plus',s=>s.shotsByZone['18 m et plus']],
+ ['Buts à moins de 11 m',s=>s.zone['Moins de 11 m']],['Buts à 18 m ou plus',s=>s.zone['18 m et plus']],
+ ['Centres tentés, corners inclus',s=>s.events.cross],['Corners',s=>s.events.CORNER],
+ ['Coups francs sur faute',s=>s.events['COUP FRANC']],['Penalties',s=>s.events.PENALTY],
+ ['Arrêts repoussés',s=>s.effects?.PARADE],['Déviations',s=>s.effects?.['DÉVIATION']],
+ ['Montants touchés',s=>(s.effects?.POTEAU||0)+(s.effects?.BARRE||0)]
+])comparison('evolution',name,get);
+for(const key of ['Avant-centre','Ailier','Relayeur / offensif','Milieu défensif','Latéral','Défenseur central','CSC'])comparison('changes',key,s=>s.poste[key]);
+for(const key of ['Attaque placée','Contre-attaque','Corner','Coup franc direct','Suite de coup franc','Penalty'])comparison('changes',key,s=>s.phase[key]);
+comparison('changes','Têtes',s=>s.headers);
+comparison('changes','Reprises sur ballon libre',s=>s.rebounds);
+for(const key of ['Avant-centre','Ailier','Relayeur / offensif','Milieu défensif','Latéral','Défenseur central','Gardien','CSC']){
+ const n=t.poste[key]||0;
+ el('roles').insertAdjacentHTML('beforeend',row([key,t.shotsByRole[key]||0,n,pct(n,t.goals)]));
+}
+for(const key of ['Moins de 11 m','11 à moins de 18 m','18 m et plus']){
+ const n=t.converted[key]||0,d=t.shotsByZone[key]||0;
+ el('zones').insertAdjacentHTML('beforeend',row([key,d,n,pct(n,d)]));
+}
+el('dead').textContent=(t.events.CORNER||0)+' corner(s) • '+(t.events['HORS-JEU']||0)+' hors-jeux • '+(t.finition.CSC||0)+' CSC';
+for(const g of goals){
+ g.geste=g.tete?'Tête':g.reprise?'Reprise':g.deflected?'Déviation':g.dribble?'Après élimination':'Autre';
+}
+const fields={geste:'Geste',club:'Clubs',poste:'Postes',zone:'Distances',derniere:'Dernières passes',phase:'Phases',construction:'Construction',echange:'Une-deux',finition:'Finition'};
+const filters=Object.entries(fields).map(([k,label])=>{
+ const s=document.createElement('select');s.setAttribute('aria-label',label);
+ s.add(new Option(label,''));for(const v of [...new Set(goals.map(g=>g[k]))].sort())s.add(new Option(v,v));
+ el('filters').append(s);s.onchange=draw;return [k,s];
+});
+const reset=document.createElement('button');reset.textContent='Réinitialiser';el('filters').append(reset);
+reset.onclick=()=>{for(const [,s] of filters)s.value='';draw()};
+const dot=(g,color,r)=>'<circle cx="'+g.y+'" cy="'+g.x+'" r="'+r+'" fill="'+color+'"/>';
+const bg=shots.filter(s=>!s.goal).map(s=>dot(s,'#c7dfd670',.19)).join('');
+function draw(){
+ const a=goals.filter(g=>filters.every(([k,s])=>!s.value||s.value===g[k]));
+ el('total').textContent=a.length+' / '+goals.length+' buts';
+ el('note').textContent=a.length?'Sélectionnez un point jaune ou une ligne du journal pour voir la circulation du ballon.':'Aucun but pour cette sélection.';
+ el('dots').innerHTML=bg+'<g id="marks">'+a.map(g=>dot(g,'#ffdb64',.36)).join('')+'</g>';
+ el('rows').innerHTML=a.map(g=>row([g.match,g.minute+'′',g.score,g.club,g.buteur,g.passeur,g.distance.toFixed(1).replace('.',',')+' m',g.derniere,g.phase])).join('');
+ a.forEach((g,i)=>{
+  const show=()=>el('note').textContent=g.match+' · '+g.minute+'′ · '+g.trajet+' · '+g.passes+' passe(s) en '+g.secondes+' s';
+  for(const node of [el('marks').children[i],el('rows').children[i]]){
+   node.onmouseenter=show;node.onclick=show;node.title=g.trajet;
+  }
+ });
+ for(const [id,k] of [['last','derniere'],['phases','phase']]){
+  const groups={};for(const g of a)groups[g[k]]=(groups[g[k]]||0)+1;
+  el(id).innerHTML=Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([label,n])=>'<div class="bar"><span>'+label+'</span><i style="width:'+100*n/a.length+'%"></i><strong>'+n+'</strong></div>').join('');
+ }
+ el('extra').textContent=a.filter(g=>g.echange==='Avec une-deux').length+' avec une-deux · '+a.filter(g=>g.finition==='En première intention').length+' en première intention';
+}
+draw();
+</script></html>

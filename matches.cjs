@@ -7,7 +7,8 @@ function simulate(home,away,seed){
  sound=false;spectator=true;clubs=[home,away];
  Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
  const startSeed=seed;
- let events=[],frame=0;
+ let events=[],effects=[],frame=0;
+ incident=(type,p)=>effects.push({frame,type,name:p?.name,side:p?.side,x:Math.round(ball.x),y:Math.round(ball.y)});
  const record=(action,p)=>events.push({action,frame,time:elapsed,side:p.side,i:p.i,name:p.name,x:Math.round(p.x),y:Math.round(p.y),score:score.join('-')});
  const get=take,give=pass,kick=shoot,pause=stoppage,slide=tackle;
  take=p=>{
@@ -22,7 +23,14 @@ function simulate(home,away,seed){
   if(offside&&receiver)events.at(-1).beyond=(receiver.x-offside.line)*receiver.dir;
   Object.assign(events.at(-1),{kind:passKind,target:receiver?.name,tx:passTarget?.x,ty:passTarget?.y,rx:receiver?.x,ry:receiver?.y});
  };
- shoot=power=>{record('shot',owner);kick(power)};
+ shoot=power=>{
+  record('shot',owner);
+  const event=events.at(-1);
+  if(restart)event.restart=restart;
+  if(owner.aerial&&possessionTime<.2)event.header=true;
+  if(owner.rebound)event.rebound=true;
+  kick(power);
+ };
  stoppage=(name,side)=>{
   record(name,last);
   if(name==='HORS-JEU')events.at(-1).review=ball.review;
@@ -33,7 +41,7 @@ function simulate(home,away,seed){
   frame++;step(1/120);
  }
  if(state!=='end')throw Error('Match bloqué');
- return {clubs,teams:clubs.map(i=>teams[i].code),seed:startSeed,score,events,frame};
+ return {clubs,teams:clubs.map(i=>teams[i].code),seed:startSeed,score,events,effects,frame};
 }
 function chances(match){
  const {events}=match;
@@ -57,13 +65,32 @@ function chances(match){
  });
  return list;
 }
+// Count completed exchanges from touches, independently of tactical labels.
+// The same measure can also be applied to matches played by the older AI.
+function oneTwos(events){
+ const play=events.filter(e=>e.action!=='tackle');
+ return play.filter((end,i)=>{
+  if(i<3||end.action!=='take')return false;
+  const [start,control,back]=play.slice(i-3,i);
+  return start.action==='pass'&&control.action==='take'&&back.action==='pass'
+   &&start.side===end.side&&control.side===end.side&&back.side===end.side
+   &&start.i===end.i&&control.i===back.i&&control.i!==start.i
+   &&back.frame-control.frame<90&&(end.x-start.x)*(end.side?-1:1)>35;
+ }).length;
+}
 const run=new Function('document','window','localStorage',source+'\nreturn ('+simulate.toString()+')');
-let games=[];
-for(const [a,b] of [[0,1],[4,5],[6,7],[2,3],[13,14],[11,12]]){
+function play(a,b,seed){
  stub.open=false;
- const game=run(doc,stub,{getItem(){},setItem(){}})(a,b,716+a);
+ return run(doc,stub,{getItem(){},setItem(){}})(a,b,seed);
+}
+module.exports={play,oneTwos};
+if(require.main===module){
+const games=[];
+for(const [a,b] of [[0,1],[4,5],[6,7],[2,3],[13,14],[11,12]]){
+ const game=play(a,b,716+a);
  game.chances=chances(game);games.push(game);
- const stats=['shot','overlap','through','cross','tackle','duel','HORS-JEU'].map(k=>k+' '+game.events.filter(e=>k==='duel'?e.wonFrom:(e.kind||e.action)===k).length);
- console.log(game.teams.join(' '),game.score,stats.join(' / '));
+ const stats=['shot','overlap','through','give','return','cross','tackle','duel','HORS-JEU'].map(k=>k+' '+game.events.filter(e=>k==='duel'?e.wonFrom:(e.kind||e.action)===k).length);
+ console.log(game.teams.join(' '),game.score,stats.join(' / '),' / une-deux',oneTwos(game.events));
 }
 fs.writeFileSync('simulations.json',JSON.stringify(games));
+}

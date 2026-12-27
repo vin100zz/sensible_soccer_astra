@@ -134,10 +134,11 @@ for(const side of [0,1]){
 }
 assert(shots.every(n=>n>0));
 shots.fill(0);
-const moves={overlap:0,through:0,cross:0},give=pass,slide=tackle;
+const moves={overlap:0,through:0,cross:0,give:0,return:0},give=pass,slide=tackle;
 let defensiveTackles=0;
 pass=(high,kind,target)=>{
  const passer=owner;
+ const run=wallRun;
  give(high,kind,target);
  if(kind in moves){
   moves[kind]++;
@@ -147,6 +148,19 @@ pass=(high,kind,target)=>{
    assert(toGoal(receiver)<toGoal(passer));
   }
   if(kind==='cross')assert(ball.vz>0);
+  if(kind==='give'){
+   assert.equal(wallRun.player,passer);
+   assert((wallRun.x-passer.x)*passer.dir>0);
+   assert.equal(ball.vz,0);
+  }
+  if(kind==='return'){
+   assert.equal(passer.received,'give');
+   assert.equal(receiver,run.player);
+   assert.equal(receiver,previousPass);
+   assert.equal(wallRun,null);
+   assert(possessionTime<.62);
+   assert((passTarget.x-receiver.x)*passer.dir>35);
+  }
  }
 };
 tackle=p=>{
@@ -169,5 +183,33 @@ for(const home of [4,6]){
 assert(shots.every(n=>n>0));
 assert(Object.values(moves).every(n=>n>0));
 assert(defensiveTackles>0);
+// Exercise set pieces, parries, woodwork and last-touch attribution at both ends.
+for(const side of [0,1]){
+ modal.open=false;newMatch();begin();
+ const striker=players[11*side+10],defender=players[11*(1-side)+2];
+ const goal=goalOf(striker),dir=striker.dir;
+ place(striker,goal-dir*302,C);take(striker);foul(striker,defender);
+ assert.equal(restart,'free');assert.equal(notice,'COUP FRANC');
+ for(let i=2;i<=4;i++)assert(dist(players[11*(1-side)+i],ball)>=125);
+ state='play';shoot(.86);assert(!ball.indirect);
+ place(striker,goal-dir*162,C);take(striker);foul(striker,defender);
+ assert.equal(restart,'penalty');assert.equal(Math.abs(ball.x-goal),151);
+ assert.equal(owner.side,side);assert.equal(notice,'PENALTY');
+ state='play';shoot(.92);
+ Object.assign(ball,{x:goal+dir,y:C+post,z:11});
+ assert(frameHit());assert(ball.vx*dir<0);assert(ball.loose);
+ Object.assign(ball,{x:goal+dir,y:C,z:36});assert(frameHit());assert(ball.vz<0);
+ const keeper=players[(1-side)*11];
+ ricochet(keeper,'PARADE',-dir*110,81,76);
+ assert.equal(owner,null);assert.equal(ball.touch,keeper);
+ Object.assign(ball,{x:goal+dir,y:C+post+65,z:5});boundary();
+ assert.equal(notice,'CORNER');assert.equal(restart,'corner');
+ assert.equal(owner.side,side);
+ for(let i of [2,3])assert(toGoal(players[side*11+i])<160);
+ state='play';pass(true,'cross',striker);assert.equal(offside,null);
+ ricochet(defender,'DÉVIATION',dir*120,0,13);
+ Object.assign(ball,{x:goal+dir,y:C,z:6});boundary();
+ assert.equal(score[side],1);assert.equal(last,defender);
+}
 `,context);
 console.log('OK');

@@ -29,7 +29,13 @@ Le triangle turquoise repère le joueur contrôlé. Après une passe, le receveu
 
 Sur l’aile, rentrez vers l’intérieur pour laisser un latéral ou un milieu vous dépasser le long de la touche. Servez-le avec **E** puis utilisez **D** sans flèche pour centrer. En défense, le pressing s’intensifie dans votre moitié de terrain. Le latéral du côté du ballon sort sur l’ailier pendant qu’un partenaire couvre l’axe.
 
-Le chrono représente 90 minutes en une seule période. Les touches, six mètres et corners sont simplifiés. Le jeu ne simule ni les fautes de contact ni les prolongations.
+Le chrono représente 90 minutes en une seule période, sans prolongations. Les contacts sur tacle glissé peuvent donner un coup franc ou un penalty selon leur emplacement. Il n’y a pas de cartons. Les remises en jeu et le placement des joueurs restent simplifiés.
+
+### Finition et coups de pied arrêtés
+
+Sur coup franc direct ou penalty, chargez le tir avec **Espace** et visez avec les flèches. Un mur se forme à proximité du but. Sur corner, les deux centraux montent dans la surface. Utilisez **D** pour centrer et frappez dès la réception d’un ballon haut pour tenter une tête. L’IA choisit entre la frappe et une combinaison sur coup franc.
+
+Les relayeurs et les latéraux proposent des solutions sur les retraits. Le milieu défensif peut venir à l’entrée de la surface. L’IA tente des changements de direction en duel. La distance, la pression, la puissance et la finition influencent la précision. Les poteaux, la barre, les déviations et les arrêts repoussés peuvent remettre le ballon en jeu. Suivez les frappes pour profiter des secondes chances.
 
 ### Hors-jeu
 
@@ -37,19 +43,35 @@ Au départ d’une passe ou d’un tir, le moteur compare la position des pieds 
 
 Pendant l’arrêt de jeu, les pointillés jaunes montrent la limite au départ du ballon et le point orange indique où se trouvait le joueur sanctionné. Le coup franc indirect se joue à l’endroit de son intervention. Utilisez **S**, **E** ou **D** pour remettre en jeu.
 
+### Combinaisons offensives
+
+L’IA choisit entre une attaque sur l’aile, un appel dans la profondeur et une construction par l’axe. L’avant-centre peut décrocher pour servir d’appui pendant qu’un ailier rentre entre deux défenseurs. Sur un une-deux, le premier passeur accélère dans un autre couloir. Si un adversaire coupe la ligne de passe, le joueur en appui peut choisir une autre solution.
+
 ## Simulations
 
 Avec Node.js, lancer `node matches.cjs` depuis ce dossier pour simuler six rencontres et enregistrer les événements dans `simulations.json`. Le script utilise le moteur du jeu avec une graine fixe pour chaque rencontre. `node test.cjs` vérifie les commandes, les hors-jeux et le déroulement des matchs automatiques.
 
-Pour exporter les cinq extraits après la simulation, lancer `node film-match.cjs Astra-Kick-Courses.mp4` avec le module `@napi-rs/canvas` et FFmpeg installés. Le script utilise les repères de cette version du moteur. Il vérifie que les prises de balle correspondent à celles du match enregistré. Ces outils sont facultatifs pour jouer.
+Le compteur de une-deux repère deux passes au sol entre les mêmes partenaires, avec une remise en moins de 0,75 seconde après réception et un gain de plus de 35 unités de terrain pour le premier passeur. Il inclut les enchaînements spontanés. Les événements `give` et `return` désignent les tentatives planifiées.
+
+Pour exporter les neuf extraits de la série de 120 matchs, lancer `node film-match.cjs Astra-Kick-9-actions.mp4` avec le module `@napi-rs/canvas` et FFmpeg installés. Le script recharge les graines de `saison.json.gz` et vérifie le joueur, le camp, la position et l’instant de chaque prise de balle. Ces outils sont facultatifs pour jouer.
 
 | Début | Action |
 | --- | --- |
-| 00:00 | Liverpool combine dans l’axe avant le centre de Szoboszlai pour Isak. |
-| 00:15 | Tchouaméni coupe la trajectoire du centre de Raphinha. |
-| 00:27 | Dembélé part trop tôt sur le débordement d’Hakimi. |
-| 00:41 | Laimer intervient deux fois face à Nwaneri. |
-| 00:50 | Stones dédouble et trouve Thuram pour la finition. |
+| 00:00 | Kane reprend après deux parades de Chevalier. |
+| 00:09 | Morton se projette, reçoit le retrait et élimine son adversaire. |
+| 00:17 | Kluivert marque de la tête sur corner. |
+| 00:27 | Havertz marque sur coup franc direct. |
+| 00:35 | Rogers et Palmer combinent en contre. |
+| 00:44 | Mbappé reprend après le poteau. |
+| 00:53 | Tchouaméni dévie le ballon dans son but. |
+| 01:00 | Fernandes transforme un penalty. |
+| 01:06 | Le latéral Cambiaso marque sur sa deuxième tentative. |
+
+## Bilan des buts
+
+Ouvrir **Astra-Kick-Comparatif.html** hors ligne pour comparer les deux versions et filtrer les nouveaux buts par poste, club, distance, dernière passe et type d’attaque. **Buteurs.csv** contient une ligne par but. Le répertoire `reference-120` conserve les résultats précédents. Le bilan vérifie que les clubs, le sens domicile/extérieur et les graines sont identiques.
+
+Pour rejouer les 120 rencontres entre les 16 clubs, lancer `node saison.cjs` puis `node bilan.cjs`. La première commande crée `saison.json.gz` avec les événements et les graines. La deuxième vérifie les scores, classe les actions et génère le rapport, le CSV et `buts.json`. Le rapport précise les seuils employés. La colonne conduite mesure le déplacement à vol d’oiseau entre la dernière réception et le tir, en mètres estimés.
 
 ## Données
 

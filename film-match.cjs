@@ -1,65 +1,104 @@
-// Run node matches.cjs first. Requires @napi-rs/canvas and ffmpeg on PATH or in FFMPEG.
+// Run node saison.cjs first. Requires @napi-rs/canvas and ffmpeg on PATH or in FFMPEG.
 const fs=require('node:fs');
 const {createCanvas,Path2D}=require('@napi-rs/canvas');
 const stub={style:{},classList:{toggle(){}},addEventListener(){}};
 const screen=createCanvas(1280,720);
 const doc={...stub,querySelector:s=>s==='canvas'?screen:stub,createElement:()=>createCanvas(1,1)};
-const games=require('./simulations.json');
+const games=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('saison.json.gz')));
 const clips=[
  {
-  "game": 2,
-  "start": 9940,
-  "stop": 11740,
-  "title": "Isak lance Szoboszlai et reprend son centre",
+  "game": 10,
+  "start": 192,
+  "stop": 1272,
+  "title": "Deux parades de Chevalier, Kane suit",
   "stills": [
-   10960,
-   11488,
-   11568
+   992,
+   1096
   ]
  },
  {
-  "game": 1,
-  "start": 6900,
-  "stop": 8340,
-  "title": "Tchouaméni coupe le centre de Raphinha",
+  "game": 34,
+  "start": 14016,
+  "stop": 14976,
+  "title": "Morton se projette et élimine sur le retrait",
   "stills": [
-   8064,
-   8156
+   14756,
+   14848
   ]
  },
  {
-  "game": 0,
-  "start": 4992,
-  "stop": 6672,
-  "title": "Hakimi déborde, Dembélé est hors jeu",
+  "game": 34,
+  "start": 4356,
+  "stop": 5556,
+  "title": "Tir contré, corner et tête de Kluivert",
   "stills": [
-   6064,
-   6212
+   4976,
+   5388
   ]
  },
  {
-  "game": 5,
-  "start": 20200,
-  "stop": 21280,
-  "title": "Laimer neutralise Nwaneri à deux reprises",
+  "game": 7,
+  "start": 5952,
+  "stop": 6912,
+  "title": "Havertz enroule au-dessus du mur",
   "stills": [
-   20888,
-   21140
+   6524,
+   6700
   ]
  },
  {
-  "game": 4,
-  "start": 4872,
-  "stop": 6432,
-  "title": "Dédoublement de Stones, finition de Thuram",
+  "game": 77,
+  "start": 3204,
+  "stop": 4284,
+  "title": "Rogers et Palmer combinent en contre",
   "stills": [
-   6096,
-   6232
+   3580,
+   3972
+  ]
+ },
+ {
+  "game": 73,
+  "start": 12348,
+  "stop": 13428,
+  "title": "Mbappé reprend sa tête sur le poteau",
+  "stills": [
+   13244,
+   13268
+  ]
+ },
+ {
+  "game": 74,
+  "start": 5052,
+  "stop": 5892,
+  "title": "Tchouaméni dévie dans son propre but",
+  "stills": [
+   5672,
+   5732
+  ]
+ },
+ {
+  "game": 105,
+  "start": 21576,
+  "stop": 22296,
+  "title": "Fernandes transforme le penalty",
+  "stills": [
+   22000,
+   22136
+  ]
+ },
+ {
+  "game": 98,
+  "start": 5004,
+  "stop": 6084,
+  "title": "Cambiaso insiste après le contre de Saliba",
+  "stills": [
+   5856,
+   5904
   ]
  }
 ];
 const encoder=require('node:child_process').spawn(process.env.FFMPEG||'ffmpeg',
- ['-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','30','-i','pipe:0','-an','-vcodec','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',process.argv[2]||'Astra-Kick-Actions.mp4'],
+ ['-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','30','-i','pipe:0','-an','-vcodec','libx264','-preset','veryfast','-threads','4','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',process.argv[2]||'Astra-Kick-Actions.mp4'],
  {stdio:['pipe','ignore','inherit'],windowsHide:true});
 encoder.on('exit',code=>{console.log('ffmpeg',code);if(code)process.exitCode=code});
 async function film(games,clips,encoder,fs){
@@ -76,7 +115,7 @@ async function film(games,clips,encoder,fs){
   let i=0;
   take=p=>{
    const e=expected.shift();
-   if(e?.frame!==i||p.name!==e.name)throw Error('Replay mismatch '+i);
+   if(e?.frame!==i||p.name!==e.name||p.side!==e.side||Math.round(p.x)!==e.x||Math.round(p.y)!==e.y)throw Error('Replay mismatch '+i);
    originalTake(p);
   };
   const clock=()=>{const t=Math.floor(elapsed/duration*5400);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};

@@ -149,6 +149,7 @@ function player(p){
   c.strokeStyle=mint;c.lineWidth=2;c.beginPath();c.ellipse(0,0,17,7,0,0,Math.PI*2);c.stroke()
  }
  c.lineCap='round';c.scale(heading,1);
+ if(p.jump>0)c.translate(0,-10*Math.sin(Math.PI*p.jump/.3));
  if(p.slide>0||p.stun>0)c.rotate(-1.06);
  else if(running){
   c.translate(0,-Math.abs(stride)*2.1*effort);
