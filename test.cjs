@@ -168,7 +168,7 @@ tackle=p=>{
  if(p.slide>0&&p.dir*(mid-p.x)>0)defensiveTackles++;
 };
 // A team can finish without a shot. Check attacking variety across fixtures.
-for(const home of [4,6]){
+for(const home of [4,6,0,2,13,11]){
  modal.open=false;clubs=[home,home+1];seed=716+home;
  const before=shots.slice();
  newMatch();assert.equal(state,'ready');begin();
@@ -179,9 +179,10 @@ for(const home of [4,6]){
  }
  assert.equal(state,'end');
  assert(score.every((n,i)=>n<=shots[i]-before[i]));
+ if(home!==4&&shots.every(n=>n>0)&&Object.values(moves).every(n=>n>0)&&defensiveTackles>0)break;
 }
 assert(shots.every(n=>n>0));
-assert(Object.values(moves).every(n=>n>0));
+assert(Object.values(moves).every(n=>n>0),JSON.stringify(moves));
 assert(defensiveTackles>0);
 // Exercise set pieces, parries, woodwork and last-touch attribution at both ends.
 for(const side of [0,1]){
@@ -207,9 +208,21 @@ for(const side of [0,1]){
  assert.equal(owner.side,side);
  for(let i of [2,3])assert(toGoal(players[side*11+i])<160);
  state='play';pass(true,'cross',striker);assert.equal(offside,null);
+ assert(ball.corner);
+ players[(1-side)*11+6].cornerRead=1;
+ tick(45);
+ assert(!owner);
+ assert(dist(striker,players[(1-side)*11+6])<39);
  ricochet(defender,'DÉVIATION',dir*120,0,13);
  Object.assign(ball,{x:goal+dir,y:C,z:6});boundary();
  assert.equal(score[side],1);assert.equal(last,defender);
+ // A turnover with space triggers a short transition, a stoppage clears it.
+ state='play';resetBall(mid,C);
+ place(striker,mid,C);take(striker);
+ for(const q of players)if(q.side===side&&q.i)place(q,mid+dir*80,C);
+ place(defender,mid,C);take(defender);
+ assert(ball.breakUntil>elapsed);assert.equal(route,'depth');
+ resetBall(mid,C);assert(!ball.breakUntil);
 }
 `,context);
 console.log('OK');

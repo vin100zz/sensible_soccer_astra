@@ -7,98 +7,68 @@ const doc={...stub,querySelector:s=>s==='canvas'?screen:stub,createElement:()=>c
 const games=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('saison.json.gz')));
 const clips=[
  {
-  "game": 10,
-  "start": 192,
-  "stop": 1272,
-  "title": "Deux parades de Chevalier, Kane suit",
+  "game": 75,
+  "start": 17076,
+  "stop": 18876,
+  "title": "City défend le corner et lance Haaland",
   "stills": [
-   992,
-   1096
+   17596,
+   18680
   ]
  },
  {
-  "game": 34,
-  "start": 14016,
-  "stop": 14976,
-  "title": "Morton se projette et élimine sur le retrait",
+  "game": 0,
+  "start": 19540,
+  "stop": 20860,
+  "title": "Une-deux et dribble de Gomes",
   "stills": [
-   14756,
-   14848
+   20288,
+   20660
   ]
  },
  {
-  "game": 34,
-  "start": 4356,
-  "stop": 5556,
-  "title": "Tir contré, corner et tête de Kluivert",
+  "game": 68,
+  "start": 3900,
+  "stop": 4860,
+  "title": "Martínez repousse le penalty de Mbappé",
   "stills": [
-   4976,
-   5388
+   4368,
+   4600
   ]
  },
  {
-  "game": 7,
-  "start": 5952,
-  "stop": 6912,
-  "title": "Havertz enroule au-dessus du mur",
+  "game": 90,
+  "start": 3196,
+  "stop": 4156,
+  "title": "Pulisic suit sa frappe sur le poteau",
   "stills": [
-   6524,
-   6700
+   3928,
+   3992
   ]
  },
  {
-  "game": 77,
-  "start": 3204,
-  "stop": 4284,
-  "title": "Rogers et Palmer combinent en contre",
+  "game": 23,
+  "start": 20436,
+  "stop": 21516,
+  "title": "Coup franc dévié, Martínez surgit sur corner",
   "stills": [
-   3580,
-   3972
+   20912,
+   21324
   ]
  },
  {
-  "game": 73,
-  "start": 12348,
-  "stop": 13428,
-  "title": "Mbappé reprend sa tête sur le poteau",
+  "game": 1,
+  "start": 4320,
+  "stop": 5160,
+  "title": "Tolisso en retard, Dembélé transforme",
   "stills": [
-   13244,
-   13268
-  ]
- },
- {
-  "game": 74,
-  "start": 5052,
-  "stop": 5892,
-  "title": "Tchouaméni dévie dans son propre but",
-  "stills": [
-   5672,
-   5732
-  ]
- },
- {
-  "game": 105,
-  "start": 21576,
-  "stop": 22296,
-  "title": "Fernandes transforme le penalty",
-  "stills": [
-   22000,
-   22136
-  ]
- },
- {
-  "game": 98,
-  "start": 5004,
-  "stop": 6084,
-  "title": "Cambiaso insiste après le contre de Saliba",
-  "stills": [
-   5856,
-   5904
+   4756,
+   5012
   ]
  }
 ];
 const encoder=require('node:child_process').spawn(process.env.FFMPEG||'ffmpeg',
- ['-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','30','-i','pipe:0','-an','-vcodec','libx264','-preset','veryfast','-threads','4','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',process.argv[2]||'Astra-Kick-Actions.mp4'],
+ ['-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r','30','-i','pipe:0','-an','-vcodec','libx264','-preset','veryfast','-threads','4','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',process.argv[2]||'Sensible-Astra-Actions.mp4'],
  {stdio:['pipe','ignore','inherit'],windowsHide:true});
 encoder.on('exit',code=>{console.log('ffmpeg',code);if(code)process.exitCode=code});
 async function film(games,clips,encoder,fs){
@@ -128,7 +98,7 @@ async function film(games,clips,encoder,fs){
    c.setTransform(1,0,0,1,0,0);
    rect(0,0,1280,40,'#0b172a');
    const white='#f4f8ff',grey='#b1c2d5';
-   label('ASTRA KICK',77,20,17,mint,'italic 900 SIZEpx Arial');
+   label('SENSIBLE ASTRA',77,20,14,mint,'italic 900 SIZEpx Arial');
    rect(153,9,1,22,'#42566b');label('IA  /  IA',199,20,14,grey);
    rect(262,10,7,20,players[1].kit[0]);rect(269,10,4,20,players[1].kit[1]);
    label(match.teams[0],314,20,17,white);
@@ -137,6 +107,11 @@ async function film(games,clips,encoder,fs){
    rect(533,10,7,20,players[12].kit[0]);rect(540,10,4,20,players[12].kit[1]);
    label(clock(),608,20,17,mint);
    rect(676,9,1,22,'#42566b');
+   if(process.env.STILLS&&clip.stills.includes(i)) {
+    label(teams[clubs[0]].name+'   /   '+teams[clubs[1]].name,980,20,16,grey);
+    fs.writeFileSync('still-'+game+'-'+i+'.png',canvas.toBuffer('image/png'));
+    rect(678,0,602,40,'#0b172a');
+   }
    label(title,925,20,17,white);
    label('0'+(index+1)+'   /   0'+clips.length,1210,20,15,mint);
    rect(0,38,1280*(i-start)/(stop-start),2,mint);

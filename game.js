@@ -70,10 +70,15 @@ function begin(){
 }
 function select(p){if(me!==p){me=p;charge=-1}}
 function take(p){
+ // Keep the transition alive across passes, only after an actual turnover.
+ if(last&&last.side!==p.side){
+  const cover=players.filter(q=>q.side!==p.side&&q.i&&(q.x-p.x)*p.dir>0).length;
+  ball.breakUntil=cpu(p)&&toGoal(p)>460&&cover<=7?elapsed+7.6:0;
+ }
  p.feint=null;
  p.aerial=ball.z>12&&ball.z<=26&&ball.vz<0&&passKind==='cross'&&last?.side===p.side;
  p.rebound=!!ball.loose;
- ball.loose=ball.shot=ball.touch=ball.scorer=ball.corner=null;
+ ball.loose=ball.shot=ball.touch=ball.scorer=ball.corner=ball.penDive=null;
  ball.indirect=false;
  offside=restart=null;
  const received=receiver===p?passKind:null;
@@ -82,11 +87,12 @@ function take(p){
  possessionTime=0;owner=last=p;p.control=.45;receiver=null;manual=bend=0;charge=-1;
  ball.vx=ball.vy=ball.z=ball.vz=ball.spin=0;
  if(!p.side)select(p);
- aiWait=p.i?.92+Math.random()*.73:1.15;aiPlan=Math.random();
+ aiWait=p.i?.57+Math.random()*.43:.78;aiPlan=Math.random();
  if(!previousPass){
   const choice=cpu(p)?Math.random():aiPlan;
   route=choice<.22?'wing':choice<.56?'depth':'combine';
  }
+ if(ball.breakUntil>elapsed){route='depth';aiWait*=.45}
  p.received=received;
  // Assign the runs once per touch to avoid switching roles mid-run.
  const mates=players.filter(q=>q.side===p.side&&q!==p&&q.stun<=0&&q.i);
@@ -189,6 +195,8 @@ function pass(high,kind='pass',target=null){
     if(p.i>=8&&gain< -100)rank-=45;
     if(route==='wing'&&Math.abs(q.y-C)>215&&gain>0)rank+=75;
     if(route!=='wing'&&Math.abs(q.y-C)<180&&gain>0)rank+=64;
+    if(ball.breakUntil>elapsed)rank+=clamp(gain,-200,300)*.68-risk*50;
+    else if(gain>48&&q.i>=8)rank+=41;
     if(route==='combine'&&q.i>=5&&q.i<=7)rank+=36;
    }
   }
@@ -200,7 +208,7 @@ function pass(high,kind='pass',target=null){
  const d=t?dist(p,t):high?360:210,travel=clamp(d/(high?385:350),.28,1.5);
  const deep=kind==='through'||kind==='overlap'||kind==='return';
  const lead=kind==='cross'?.86:deep&&cpu(p)?.92:t===runner?.8:.45;
- const advance=deep?p.dir*clamp(travel*76,45,103):(t?.vx||0)*travel*lead;
+ const advance=deep?p.dir*clamp(travel*(ball.breakUntil>elapsed?98:76),45,112):(t?.vx||0)*travel*lead;
  passTarget=t?{x:clamp(t.x+advance,L+16,R-16),y:clamp(t.y+t.vy*travel*lead,T+10,B-10)}:null;
  passKind=kind;
  let dx=t?passTarget.x-p.x:x*d,dy=t?passTarget.y-p.y:y*d;
@@ -221,14 +229,21 @@ function shoot(power){
  const penalty=restart==='penalty',free=restart==='free',head=p.aerial&&possessionTime<.2;
  const pressure=!penalty&&!free&&dist(p,closest(1-p.side))<40;
  const accuracy=clamp((24-p.Finishing)/12,.48,1.5);
- const spread=(penalty?22:14+range*.17+(pressure?24:0)+(head?18:0))*accuracy;
- const target=cpu(p)?(Math.random()-.5)*(penalty?98:94):aim()[1]*44;
+ const spread=(penalty?14:12+range*.13+(pressure?20:0)+(head?24:0))*accuracy;
+ let target=cpu(p)?(Math.random()-.5)*94:aim()[1]*44;
+ if(cpu(p)&&penalty)target=Math.sign(target)*(26+Math.abs(target)*.35);
+ if(cpu(p)&&!head&&!free&&!penalty&&range<295){
+  const keeper=players[(1-p.side)*11];
+  const far=keeper.y>C?-1:1;
+  target=(Math.abs(keeper.y-C)>6?far:Math.sign(target))*(23+Math.abs(target)*.29);
+ }
  const error=(Math.random()-.5)*spread*(.64+power*.65);
- const v=head?475:380+power*385;
- const loft=free?168+Math.random()*46:head?12:32+power*90+(range>205?Math.random()*108:0);
+ const v=head?505:free?380+power*385:445+power*385;
+ const loft=free?168+Math.random()*46:head?12:29+power*84+(range>255?Math.random()*106:0);
  launch(p,dx,C+target-p.y+error,v,loft);
  if(head){ball.z=18;p.jump=.3;incident('TÊTE',p)}
  ball.shot=p;ball.scorer=p;
+ ball.penDive=penalty?(Math.random()<.5?-1:1):0;
  ball.onTarget=Math.abs(target+error)<post;
  if(free)ball.spin=-Math.sign(target)*.31;
  if(!cpu(p))bend=.46;
@@ -260,7 +275,7 @@ function receive(p,speed,dt){
  const lead=run&&cpu(p)?.17:.09;
  const dx=(far?passTarget.x:ball.x+ball.vx*lead)-p.x;
  const dy=(far?passTarget.y:ball.y+ball.vy*lead)-p.y;
- if(run)speed*=1.24;
+ if(run)speed*=ball.breakUntil>elapsed?1.39:1.24;
  move(p,dx,dy,Math.min(speed,Math.hypot(dx,dy)*7),dt);
 }
 function clearRun(p,q,lead=62){
@@ -308,17 +323,18 @@ function automate(p,chase,speed,dt){
   const danger=closest(1-s),d=dist(p,danger),goal=s?L:R;
   const remaining=Math.abs(p.x-goal),wide=Math.abs(p.y-C)>160;
   const angle=Math.abs(p.y-C),range=Math.hypot(remaining,angle);
-  const close=range<182,underFire=d<53;
-  const finish=angle<165&&(close||range<237+aiPlan*76||p.rebound&&range<328||
-   (range<334&&underFire&&p.Finishing+aiPlan*9>19));
+  const counter=ball.breakUntil>elapsed;
+  const close=range<178,underFire=d<54;
+  const finish=angle<165&&(close||range<221+aiPlan*72||p.rebound&&range<320||
+   (range<310&&underFire&&p.Finishing+aiPlan*9>19));
   // Carry the ball into open space instead of recycling at every touch.
   const forward=(p.i>=8||centralMid(p)&&remaining<545||p.received==='overlap'||p.received==='return'||p.received==='through')&&remaining<780;
-  const pressure=d<48&&dir*(danger.x-p.x)>-20;
+  const pressure=d<40&&dir*(danger.x-p.x)>-20;
   const useWing=wide&&(route==='wing'||p.received==='overlap'||(p.i===8||p.i===9)&&aiPlan<.15);
   const outside=wingOf(p)*(p.y-danger.y)>16;
-  const drive=useWing&&remaining>100&&(!pressure||outside||d>32);
-  const carry=drive||forward&&!pressure&&aiWait>-(remaining<440?2.4:1.25);
-  const waitForRun=overlap&&overlap.stun<=0&&possessionTime<3.6&&!pressure&&remaining>430;
+  const drive=!counter&&useWing&&remaining>100&&(!pressure||outside||d>32);
+  const carry=drive||forward&&remaining<595&&d>35&&possessionTime<2.8||counter&&d>48&&remaining<800&&possessionTime<2.9||forward&&!pressure&&aiWait>-(remaining<440?2.4:1.25);
+  const waitForRun=!counter&&overlap&&overlap.stun<=0&&possessionTime<3.6&&!pressure&&remaining>430;
   const canCross=useWing&&remaining<280&&players.some(q=>q.side===s&&q!==p&&q.i&&toGoal(q)<295&&Math.abs(q.y-C)<185);
   if(restart){
    if(aiWait<.35){
@@ -334,30 +350,31 @@ function automate(p,chase,speed,dt){
    if(!f.beaten&&dir*(p.x-f.marker.x)>13){
     incident('ÉLIMINATION',p);f.beaten=true;
    }
-   if(!f.beaten)return move(p,dir,possessionTime-f.start<.28?f.side*1.28:-f.side*.15,speed*1.62,dt);
+   if(!f.beaten)return move(p,dir,possessionTime-f.start<.28?f.side*1.28:-f.side*.15,speed*1.72,dt);
   }
-  if(!p.feint&&forward&&!finish&&!drive&&d<65&&d>30&&dir*(danger.x-p.x)>16&&aiPlan<p.Technique/36){
+  if(!p.feint&&forward&&!finish&&!drive&&d<72&&d>30&&dir*(danger.x-p.x)>16&&aiPlan<p.Technique/36){
    p.feint={marker:danger,start:possessionTime,side:angle>118?-wingOf(p):p.y>danger.y?1:-1};
    incident('DRIBBLE',p);
    return move(p,dir,p.feint.side,speed*1.25,dt);
   }
   const trailer=remaining<280&&angle>102&&players.find(q=>q.side===s&&(centralMid(q)||q.i===1||q.i===4)&&
    toGoal(q)<323&&toGoal(q)>remaining+18&&Math.abs(q.y-C)<135&&clearRun(p,q,0));
-  const inside=!drive&&!waitForRun&&!finish&&remaining<935;
-  const combine=inside&&route!=='wing'&&possessionTime>.38&&p.received!=='return'&&p.received!=='give'
+  const inside=!drive&&!waitForRun&&!finish&&remaining<935&&(!forward||remaining>570||pressure)&&(!counter||remaining>505||pressure);
+  const combine=inside&&!counter&&route!=='wing'&&possessionTime>.38&&p.received!=='return'&&p.received!=='give'
    &&(route==='combine'||aiPlan<.24)&&remaining>280&&Math.abs(p.y-C)<245;
   const partner=combine&&insideOption(p,true);
-  const deep=inside&&!partner&&possessionTime>(pressure?.24:.56)&&route!=='wing'&&insideOption(p,false);
+  const deep=inside&&!partner&&(!counter||d<95||remaining>680)&&possessionTime>(counter?.21:pressure?.24:.56)&&route!=='wing'&&insideOption(p,false);
   const back=wallRun?.player;
   if(p.aerial&&possessionTime<.2&&range<236)shoot(.6);
   else if(trailer&&possessionTime>.23&&(aiPlan<.53||underFire))pass(false,'cutback',trailer);
   else if(back&&possessionTime>.13&&possessionTime<.62&&toGoal(back)<remaining+60&&clearRun(p,back))pass(false,'return',back);
-  else if(finish&&(close||p.rebound||aiWait<.18||underFire))shoot(.48+.42*Math.random());
+  else if(finish&&(close||p.rebound||aiWait<.43||underFire||counter)&&
+    !(angle>82&&remaining>144&&d>35&&possessionTime<.76))shoot(.48+.42*Math.random());
   else if(partner)pass(false,'give',partner);
   else if(deep)pass(false,'through',deep);
   else if(canCross&&(remaining<76+aiPlan*104||pressure))pass(true,'cross');
   else if(overlap&&toGoal(overlap)<remaining-12&&clearRun(p,overlap))pass(false,'overlap',overlap);
-  else if(remaining<980&&possessionTime>.65&&runner&&toGoal(runner)<remaining-60
+  else if(remaining<980&&(!counter||remaining>525||pressure)&&possessionTime>.65&&runner&&toGoal(runner)<remaining-60
     &&!drive&&(route==='depth'||aiPlan<.26||pressure)&&clearRun(p,runner))pass(false,'through',runner);
   else if(!finish&&!waitForRun&&!carry&&(aiWait<0||(pressure&&possessionTime>.36))){
    if(remaining<485&&wide&&!useWing&&Math.abs(p.y-C)<240&&d>29){
@@ -368,7 +385,10 @@ function automate(p,chase,speed,dt){
    pass(false);
   }
   x=goal;y=C+(aiPlan-.5)*110;speed*=forward||finish?.96:.71;
-  if(waitForRun){x=p.x+dir*80;y=C;speed*=.58}
+  if((counter||(!drive||angle<235)&&forward&&remaining<585&&d>48)&&!finish&&remaining<880){
+   speed*=1.67;x=p.x+dir*178;y=C+(p.y-C)*.30;
+  }
+  else if(waitForRun){x=p.x+dir*80;y=C;speed*=.58}
   else if(drive){
    // Attack the outside shoulder, then turn toward the box near the byline.
    const beatMan=d<155&&dir*(danger.x-p.x)>-30;
@@ -386,6 +406,20 @@ function automate(p,chase,speed,dt){
   x=g+dir*22;y=C+clamp((ball.y-C)*.52,-41,41);
   if(Math.abs(ball.x-g)<106&&Math.abs(ball.y-C)<110&&(!attack||!owner)){x=ball.x;y=ball.y}
   speed=108+p.Reflexes*3;
+  if(ball.penDive&&!ball.loose&&!attack){
+   x=g+dir*6;y=C+ball.penDive*42;speed=206+p.Reflexes*4;
+  }
+ }else if(!owner&&ball.corner&&!ball.loose&&receiver&&[2,3,5,7,6].includes(p.i)&&
+            (attack||p.cornerRead>0)){
+  // Hold corner assignments instead of reverting to open-play formation.
+  const man=players[last.side*11+(p.i===6?10:p.i)];
+  if(attack){x=p.x;y=p.y}
+  else{
+   x=man.x-dir*9;y=man.y+Math.sign(ball.y-man.y)*19;
+   if(ball.z<50&&ball.vz<0&&dist(p,ball)<100){
+    x=ball.x+ball.vx*.052;y=ball.y+ball.vy*.052;speed*=1.24;
+   }
+  }
  }else if(!owner&&ball.loose&&p===chase){
   x=ball.x+ball.vx*.19;y=ball.y+ball.vy*.19;speed*=1.37;
  }else if(!owner&&p===chase&&(!receiver||!attack)){
@@ -410,7 +444,8 @@ function automate(p,chase,speed,dt){
    y=ball.y-wingOf(owner)*(18+(20-p.Tackling)*1.7+aiPlan*10);
    speed*=.88;
   }
-  if(!contain&&cpu(p)&&gap<(flankDuel?34:p.i<5?47:39)&&p.cool<=0&&Math.random()<dt*(.5+level*.35+depth*(p.i<5?5:2.7)))tackle(p);
+  const inBox=Math.abs(owner.x-g)<areaDepth&&Math.abs(owner.y-C)<areaHalf;
+  if(!contain&&cpu(p)&&gap<(inBox?59:flankDuel?34:p.i<5?45:37)&&p.cool<=0&&Math.random()<dt*(.5+level*.35+depth*(inBox?8:p.i<5?5:2.7)))tackle(p);
  }else if(!attack&&p.i===(ball.y<C?1:4)&&Math.abs(ball.y-C)>170&&Math.abs(ball.x-g)<525){
   // The near full-back steps out to meet the winger. The centre-backs stay inside.
   x=ball.x-dir*28;y=C+(ball.y-C)*.87;
@@ -448,6 +483,10 @@ function automate(p,chase,speed,dt){
    if((p.i===2||p.i===3)&&Math.abs(ball.x-g)<408&&Math.abs(ball.y-C)<170){
     x=ball.x-dir*48;y=C+(p.i===2?-48:48);
    }
+  }else if(owner&&ball.breakUntil>elapsed&&line===2){
+   x=owner.x+dir*(p.i===10?282:224);
+   y=C+(p.i===10?-wingOf(owner)*55:p.i===8?-157:157);
+   speed*=1.16;
   }else if(owner&&p===overlap){
    x=owner.x+dir*190;y=C+wingOf(owner)*375;
   }else if(owner&&(p.i===1||p.i===4)&&toGoal(owner)<820&&route!=='depth'&&
@@ -545,10 +584,15 @@ function setupCorner(side){
  const team=players.slice(side*11,side*11+11),g=goalOf(team[0]),dir=team[0].dir;
  const wing=wingOf(ball),taker=team[wing<0?8:9];
  const rivals=players.filter(p=>p.side!==side);
+ // A holding midfielder marks the centre-forward. Leave the striker upfield.
+ place(rivals[10],g-dir*570,C);
  // Stagger the runs and give each target a marker.
  for(const [i,d,w] of [[2,121,78],[3,136,-76],[10,87,0],[5,205,28],[7,236,-109]]){
   place(team[i],g-dir*d,C+wing*w);
-  place(rivals[i],g-dir*(d-25),C+wing*(w+16));
+  const marker=rivals[i===10?6:i];
+  place(marker,g-dir*(d-25),C+wing*(w+16));
+  // The marker can lose the run while looking back at the corner taker.
+  marker.cornerRead=marker.Tackling+Math.random()*24-team[i].Technique+1;
  }
  place(team[6],g-dir*338,C);
  for(const i of [1,4])place(team[i],g-dir*595,C+(i===1?-150:150));
@@ -580,7 +624,7 @@ function intercept(p){
  if(!ball.loose&&pace>215&&p.side!==last.side){
   if(!p.i&&ball.shot){
    const stretch=dist(p,ball);
-   const difficulty=(pace-450)/630+(stretch-12)/42-(p.Reflexes-13)*.026;
+   const difficulty=(pace-435)/600+(stretch-12)/42-(p.Reflexes-13)*.026;
    const roll=Math.random();
    if(roll<clamp(difficulty*.53,.04,.4)){p.stun=.32;return}
    if(roll<clamp(.46+difficulty*.61,.28,.93)){
@@ -627,10 +671,11 @@ function physics(dt){
   for(let q of players){
    if(q.side===p.side||q.stun>0||(p.control>0&&q.i&&q.slide<=0)||(!p.i&&Math.abs(p.x-(p.side?R:L))<areaDepth))continue;
    let sliding=q.slide>0;
-   if(sliding&&!q.checked&&dist(p,q)<25){
+   const late=sliding&&toGoal(p)<areaDepth&&Math.abs(p.y-C)<areaHalf&&dist(p,q)<30;
+   if(sliding&&!q.checked&&(late||dist(p,q)<25)){
     q.checked=true;
     const behind=(q.x-p.x)*p.dir< -6;
-    if(Math.random()<(behind?.235:.07)+(16-q.Tackling)*.009){
+    if(Math.random()<(behind?.205:.05)+(16-q.Tackling)*.009+(late&&dist(q,ball)>21?.23:0)){
      foul(p,q);return;
     }
    }
@@ -682,7 +727,7 @@ function step(dt){
  if(charge>=0)charge=Math.min(1,charge+dt/.82);
  for(let p of players){
   p.control=(p.control||0)-dt;p.cool-=dt;p.stun-=dt;p.slide-=dt;
-  let speed=(54+p.Pace*1.8)*1.24*(p===owner?.87:1)*(cpu(p)?.82+.09*level:1);
+  let speed=(54+p.Pace*1.8)*1.24*(p===owner?.88:1)*(cpu(p)?.85+.09*level:1);
   p.jump=Math.max(0,p.jump-dt);
   if(restart&&p!==owner)move(p,0,0,0,dt);
   else if(p===receiver)receive(p,speed,dt);

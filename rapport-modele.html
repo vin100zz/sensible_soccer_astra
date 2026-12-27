@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astra Kick · Analyse des buts</title>
+<title>Sensible Astra · Analyse des buts</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#142c35;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:28px 20px}header{background:#102932;color:white;padding:25px;border-radius:16px}b{color:#057760}header b{color:#6bffcb;letter-spacing:2px}h1{margin:7px 0;font-size:clamp(23px,4vw,36px)}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:16px;margin:16px 0}article,details{background:white;border:1px solid #dce5e2;padding:20px;border-radius:14px}select,button{background:white;padding:9px;border-radius:8px;color:#14323a;border:1px solid #b4c9c4;font:inherit;max-width:100%}button,summary,select{cursor:pointer}button{background:#0b6252;color:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 8px}svg{width:100%;display:block;border-radius:8px}small{color:#49646c;font-size:13px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px;border-bottom:1px solid #e6eeed;text-align:left}th{position:sticky;top:0;background:#f2f6f5}tr:hover{background:#e2f5ed}.scroll{overflow:auto;max-height:490px}#list{min-width:880px}.bar{display:grid;grid-template-columns:45% 1fr 40px;align-items:center;margin:8px 0;gap:6px}.bar i{height:9px;background:#129477;border-radius:5px}.bar strong{text-align:right}details{margin:16px 0}summary{font-weight:bold}p{margin:10px 0}#note{min-height:44px}
 </style>
 <main>
-<header><b>ASTRA KICK　 /　 IA × IA</b><h1>Avant et après les huit évolutions</h1><div id="stats"></div></header>
-<p>Les deux versions jouent les mêmes 120 affiches avec les mêmes graines de départ. Le déroulement diverge dès que les décisions changent. Les filtres et la carte détaillent la nouvelle version.</p>
+<header><b>SENSIBLE ASTRA　 /　 IA × IA</b><h1>Corners, penalties, contres et finition</h1><div id="stats"></div></header>
+<p>La référence 5aabeb6 et la version rééquilibrée jouent les mêmes 120 affiches avec les mêmes graines de départ. Le déroulement diverge dès que les décisions changent. Les filtres et la carte détaillent la nouvelle version.</p>
 <div class="grid">
 <article><h2>Évolution du jeu</h2><table><thead><tr><th>Indicateur</th><th>Avant</th><th>Après</th></tr></thead><tbody id="evolution"></tbody></table></article>
 <article><h2>Répartition des buts</h2><table><thead><tr><th>Catégorie</th><th>Avant</th><th>Après</th></tr></thead><tbody id="changes"></tbody></table></article>
@@ -29,7 +29,7 @@
 <details><summary>Comment lire ces résultats</summary>
 <p>Chaque paire des 16 clubs joue une fois à difficulté normale. Un match dure trois minutes de jeu effectif. Les distances sont estimées en ramenant la longueur du terrain à 105 m. La carte montre les points de départ des frappes, avec le même sens d’attaque.</p>
 <p>Une contre-attaque progresse d’au moins 30 m vers le but en dix secondes de jeu maximum après récupération. Les autres frappes dans les cinq secondes après récupération sont classées séparément. Une phase sur corner, touche ou coup franc est retenue jusqu’à huit secondes et trois passes après la reprise. Le reste est classé en attaque placée.</p>
-<p>Une action collective comprend deux passes réussies ou plus sans perte du ballon. Un duo en compte une seule. Une récupération suivie d’un tir sans passe n’implique pas forcément un dribble. La première intention correspond à un tir dans les 0,2 seconde de la réception. Le compteur de une-deux exige une remise en moins de 0,75 seconde avec un gain supérieur à 35 unités de terrain pour le premier passeur.</p>
+<p>Une action collective comprend deux passes réussies ou plus sans perte du ballon. Un duo en compte une seule. Le décompte des tirs après corner retient toutes les frappes de la même possession dans les huit secondes. Une récupération suivie d’un tir sans passe n’implique pas forcément un dribble. La première intention correspond à un tir dans les 0,2 seconde de la réception. Le compteur de une-deux exige une remise en moins de 0,75 seconde avec un gain supérieur à 35 unités de terrain pour le premier passeur.</p>
 <p>Les catégories se recoupent entre tableaux. Pour les CSC, la carte indique le départ du ballon avant la déviation. Un but dévié est attribué au tireur si le moteur juge sa visée cadrée. Le filtre Geste privilégie la tête, puis la reprise, la déviation et enfin le dribble. Le type de dernière passe est celui choisi par le moteur. Une passe classique peut aussi être une remise. Les filtres s’appliquent à la carte, aux répartitions sous les filtres et au journal. Les deux tableaux du haut décrivent toute la saison.</p></details>
 </main>
 <script>
@@ -43,9 +43,10 @@ function comparison(id,name,value){
  el(id).insertAdjacentHTML('beforeend',row([name,value(old)??0,value(t)??0]));
 }
 for(const [name,get] of [
- ['Buts',s=>s.goals],['Frappes',s=>s.shots],['Tirs convertis hors CSC',s=>s.strikeRate],['Frappes à 18 m ou plus',s=>s.shotsByZone['18 m et plus']],
+ ['Buts',s=>s.goals],['Buts par match',s=>s.goalsPerMatch],['Frappes',s=>s.shots],['Tirs convertis hors CSC',s=>s.strikeRate],['Frappes à 18 m ou plus',s=>s.shotsByZone['18 m et plus']],
  ['Buts à moins de 11 m',s=>s.zone['Moins de 11 m']],['Buts à 18 m ou plus',s=>s.zone['18 m et plus']],
- ['Centres tentés, corners inclus',s=>s.events.cross],['Corners',s=>s.events.CORNER],
+ ['Centres tentés, corners inclus',s=>s.events.cross],['Corners',s=>s.events.CORNER],['Buts par corner',s=>s.cornerRate],
+ ['Frappes dans les 8 s après corner',s=>s.cornerShots],['Tirs en contre',s=>s.counterShots],
  ['Coups francs sur faute',s=>s.events['COUP FRANC']],['Penalties',s=>s.events.PENALTY],
  ['Arrêts repoussés',s=>s.effects?.PARADE],['Déviations',s=>s.effects?.['DÉVIATION']],
  ['Montants touchés',s=>(s.effects?.POTEAU||0)+(s.effects?.BARRE||0)]

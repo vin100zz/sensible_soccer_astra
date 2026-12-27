@@ -85,7 +85,7 @@ function pitch(){
    let x=i*120;
    rect(x+1,23,118,12,i%2?'#0c2940':'#163849');
    c.save();c.translate(x+60,29);if(bottom)c.scale(1,-1);
-   if(i%2)label('ASTRA KICK',0,0,8,'#e9fbff','italic 900 SIZEpx Arial');
+   if(i%2)label('SENSIBLE ASTRA',0,0,8,'#e9fbff','italic 900 SIZEpx Arial');
    else for(let j=-3;j<=3;j++){c.save();c.translate(j*14,0);path('M-6 3L0 -3H5L-1 3Z','#46edbe');c.restore()}
    c.restore()
   }

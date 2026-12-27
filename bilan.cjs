@@ -15,7 +15,7 @@ function count(rows,k){
 }
 assert.equal(new Set(games.map(g=>g.clubs.slice().sort((a,b)=>a-b).join('-'))).size,120);
 assert.equal(games.length,120);
-const baseline=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('reference-120/saison.json.gz')));
+const baseline=JSON.parse(require('node:zlib').gunzipSync(fs.readFileSync('reference-5aabeb6/saison.json.gz')));
 assert.deepEqual(games.map(g=>[g.seed,...g.clubs]),baseline.map(g=>[g.seed,...g.clubs]));
 const effects={};
 for(const g of games){
@@ -76,10 +76,37 @@ const totals={effects,headers:goals.filter(g=>g.tete).length,rebounds:goals.filt
 totals.issues=count(shots,'issue');
 for(const key of ['poste','zone','derniere','phase','origine','construction','echange','finition'])totals[key]=count(goals,key);
 console.log(totals);
-const {totals:previous,shots:oldShots}=JSON.parse(fs.readFileSync('reference-120/buts.json'));
+const {totals:previous,shots:oldShots}=JSON.parse(fs.readFileSync('reference-5aabeb6/buts.json'));
 for(const [stats,list] of [[previous,oldShots],[totals,shots]]){
  stats.converted=count(list.filter(s=>s.goal),'zone');
  stats.strikeRate=(100*list.filter(s=>s.goal).length/list.length).toFixed(1).replace('.',',')+' %';
+}
+function outcomes(fixtures){
+ const metrics={};
+ const inc=key=>metrics[key]=(metrics[key]||0)+1;
+ for(const g of fixtures){
+  const ev=g.events.filter(e=>e.action!=='tackle');
+  let first=null,origin='';
+  for(let i=0;i<ev.length;i++){
+   const e=ev[i],prev=ev[i-1];
+   if(e.action==='take'&&(!prev||prev.side!==e.side||prev.action==='BUT !')){
+    first=e;origin=!prev||prev.action==='BUT !'?'Engagement':'Récupération';
+   }
+   if(['HORS-JEU','TOUCHE','SIX MÈTRES','CORNER','COUP FRANC','PENALTY'].includes(e.action)){
+    first=prev;origin=e.action;
+   }
+   if(e.action!=='shot')continue;
+   if(e.restart==='penalty')inc('penaltyShots');
+   if(origin==='Récupération'&&e.time-first.time<=10&&(e.x-first.x)*(e.side?-1:1)*105/1440>=30)inc('counterShots');
+   if(origin==='CORNER'&&e.time-first.time<=8)inc('cornerShots');
+  }
+ }
+ return metrics;
+}
+Object.assign(totals,outcomes(games));Object.assign(previous,outcomes(baseline));
+for(const stats of [totals,previous]){
+ stats.cornerRate=(100*(stats.phase.Corner||0)/Math.max(stats.events.CORNER,1)).toFixed(1).replace('.',',')+' %';
+ stats.goalsPerMatch=(stats.goals/stats.matches).toFixed(2).replace('.',',');
 }
 const data=JSON.stringify({totals,goals,shots,previous});
 fs.writeFileSync('buts.json',data);
@@ -87,4 +114,4 @@ const fields=Object.keys(goals[0]);
 const csv=[fields,...goals.map(g=>fields.map(k=>g[k]))].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
 fs.writeFileSync('Buteurs.csv','\uFEFF'+csv);
 const template=fs.readFileSync('rapport-modele.html','utf8');
-fs.writeFileSync('Astra-Kick-Comparatif.html',template.replace('/*DATA*/null',()=>data.replaceAll('<','\\u003c')));
+fs.writeFileSync('Sensible-Astra-Comparatif.html',template.replace('/*DATA*/null',()=>data.replaceAll('<','\\u003c')));
