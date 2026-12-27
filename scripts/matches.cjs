@@ -1,8 +1,10 @@
-// Run with node matches.cjs from the game directory. Each match has its own seed.
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+// Run with node scripts/matches.cjs from the game directory. Each match has its own seed.
 const fs=require('node:fs');
 const stub={value:0,style:{},classList:{toggle(){}},prepend(){},createElement(){return {}},addEventListener(){},showModal(){this.open=true}};
 const doc={...stub,querySelector:()=>stub};
-const source=['teams.js','game.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+const source=['teams.js','game.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 function simulate(home,away,seed){
  sound=false;spectator=true;clubs=[home,away];
  Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
@@ -85,6 +87,7 @@ function play(a,b,seed){
 }
 module.exports={play,oneTwos};
 if(require.main===module){
+fs.mkdirSync(path.join(root,'reports'),{recursive:true});
 const games=[];
 for(const [a,b] of [[0,1],[4,5],[6,7],[2,3],[13,14],[11,12]]){
  const game=play(a,b,716+a);
@@ -92,5 +95,5 @@ for(const [a,b] of [[0,1],[4,5],[6,7],[2,3],[13,14],[11,12]]){
  const stats=['shot','overlap','through','give','return','cross','tackle','duel','HORS-JEU'].map(k=>k+' '+game.events.filter(e=>k==='duel'?e.wonFrom:(e.kind||e.action)===k).length);
  console.log(game.teams.join(' '),game.score,stats.join(' / '),' / une-deux',oneTwos(game.events));
 }
-fs.writeFileSync('simulations.json',JSON.stringify(games));
+fs.writeFileSync(path.join(root,'reports','simulations.json'),JSON.stringify(games));
 }

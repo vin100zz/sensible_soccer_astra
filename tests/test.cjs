@@ -1,10 +1,21 @@
-// Run with node test.cjs. Simulates the game clock without rendering.
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+// Run with node tests/test.cjs. Simulates the game clock without rendering.
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
+// All URLs must resolve below the project directory on GitHub Pages.
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const resources=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
+for(const url of resources){
+ assert(!url.startsWith('/')&&!url.includes('..'),url);
+ assert(fs.existsSync(path.join(root,url)),url);
+}
+assert.deepEqual(resources.filter(url=>url.endsWith('.js')),['src/teams.js','src/game.js','src/draw.js']);
+assert(fs.existsSync(path.join(root,'assets','sensible-astra.png')));
 const stub = {value:0,classList:{toggle(){}},prepend(){},createElement(){return {}},addEventListener(){},showModal(){this.open=true}};
 const context = vm.createContext({document:{...stub,querySelector:()=>stub},window:stub,assert});
-for(const file of ['teams.js','game.js']) vm.runInContext(fs.readFileSync(file,'utf8'),context);
+for(const file of ['teams.js','game.js']) vm.runInContext(fs.readFileSync(path.join(root,'src',file),'utf8'),context);
 vm.runInContext(`
 sound=false;
 let seed=17;
@@ -232,7 +243,15 @@ for(const side of [0,1]){
  setupCorner(side);assert(players[side*11].up);
  kickoff(side);assert(!players[side*11].up);
  place(striker,goal-dir*272,C);place(keeper,goal-dir*100,C);
- take(striker);shoot(.7);assert.equal(ball.technique,'LOB');assert(ball.vz>300);
+ assert(!canChip(striker,keeper));
+ place(striker,goal-dir*219,C);
+ take(striker);
+ assert(canChip(striker,keeper));
+ place(keeper,goal-dir*22,C);
+ assert(!canChip(striker,keeper));
+ place(keeper,goal-dir*100,C);
+ shoot(.7);assert.equal(ball.technique,'LOB');assert(ball.vz>300);
+ assert.equal(lastShot,elapsed);
  place(defender,goal-dir*8,C);
  Object.assign(ball,{x:defender.x,y:C,z:4});
  intercept(defender);assert(ball.loose);assert(ball.vx*dir<0);
@@ -246,5 +265,8 @@ for(const side of [0,1]){
   assert.equal(ball.technique,bounced?'DEMI-VOLÉE':'VOLÉE');
  }
 }
+modal.open=false;newMatch();begin();assert.equal(tempo,0);
+ elapsed=48;tick(1);assert.equal(tempo,1);
+ take(players[10]);shoot(.7);tick(1);assert.equal(tempo,0);
 `,context);
 console.log('OK');

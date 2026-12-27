@@ -1,8 +1,11 @@
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
 // All 120 pairs of the 16 clubs. Keep the six film fixtures separate.
 const {Worker,isMainThread,workerData,parentPort}=require('node:worker_threads');
 const fs=require('node:fs');
 const zlib=require('node:zlib');
 if(isMainThread){
+ fs.mkdirSync(path.join(root,'reports'),{recursive:true});
  const fixtures=[];
  for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){
   const pair=j-i<=8?[i,j]:[j,i];
@@ -17,7 +20,8 @@ if(isMainThread){
    if(results.length%10===0)console.log(results.length,'/',fixtures.length);
    if(results.length===fixtures.length){
     results.sort((a,b)=>a.seed-b.seed);
-    fs.writeFileSync('saison.json.gz',zlib.gzipSync(JSON.stringify(results)));
+    console.table(require('./stats.cjs')(results));
+    fs.writeFileSync(path.join(root,'reports','saison.json.gz'),zlib.gzipSync(JSON.stringify(results)));
    }
   });
  }
