@@ -6,6 +6,7 @@ header,footer,nav,h1,button,.score,.controls,.controls>div,#actions,aside,.previ
 header,footer,.controls{justify-content:space-between}
 header{height:88px;position:relative}
 h1{font:italic 1000 clamp(19px,1.85cqw,32px) "Arial Black","Segoe UI";letter-spacing:-.055em;margin:0;transform:skew(-4deg)}
+h1 span{margin-left:.22em}
 h1 svg{width:1.55em;margin-right:.27em}
 h1 span,.eyebrow{color:var(--mint)}
 button,select{font:inherit;color:inherit;cursor:pointer}
@@ -57,7 +58,7 @@ dialog button:first-child{background:var(--mint);color:#072622}
 label,p{display:flex;align-items:center;justify-content:space-between;line-height:1.6;color:#ced7e5;margin:10px 0}
 select{width:55%;background:#213145;padding:9px;border:1px solid #ffffff21;border-radius:9px}
 @media(max-width:1150px),(max-height:725px){h1{font-size:20px}header,footer{height:68px}nav{gap:4px}.score{scale:.86;transform-origin:left}nav button{min-width:34px;height:35px}footer{gap:1%;font-size:11px}main{width:min(97vw,calc((100vh - 136px)*1.875))}#help{font-size:0;width:40px}aside{width:15%}}
-@media(max-width:850px){header{height:120px;align-items:flex-start;padding-top:8px}.score{bottom:8px;scale:.76}footer{height:auto;padding:15px 0;flex-wrap:wrap;row-gap:12px}aside{width:180px}.controls{order:3;flex:100%;flex-wrap:wrap;gap:6px}#start{padding:7px 10px}}
+@media(max-width:990px){header{height:120px;align-items:flex-start;padding-top:8px}.score{bottom:8px;scale:.76}footer{height:auto;padding:15px 0;flex-wrap:wrap;row-gap:12px}aside{width:180px}.controls{order:3;flex:100%;flex-wrap:wrap;gap:6px}#start{padding:7px 10px}}
 @media(max-width:490px){.score{scale:.64}}
 
 @container (max-width:1070px){
